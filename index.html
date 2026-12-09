@@ -640,7 +640,7 @@ function showGuide(chapter) {
 
 function startOriginal() {
   ready = false;
-  iframe.src = '/banban-desk-demo/media/device.html';
+  iframe.src = '/banban-desk-demo/media/device.html?v=2';
 }
 
 function renderView() {
@@ -755,7 +755,7 @@ window.addEventListener('banban:show-model', () => {
   const message = document.getElementById('model-message');
   message.textContent = '';
   modelScript = document.createElement('script');
-  modelScript.src = '/banban-desk-demo/media/model.js';
+  modelScript.src = '/banban-desk-demo/media/model.js?v=2';
   modelScript.addEventListener('error', () => {
     modelScript.remove();
     modelScript = undefined;
