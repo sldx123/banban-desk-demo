@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Banban Song";
-  src: url("banban-song.woff2?v=studio-2") format("woff2");
+  src: url("banban-song.woff2?v=product") format("woff2");
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
@@ -130,43 +130,34 @@ html { overflow-x: clip; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  height: clamp(315px, 53vh, 610px);
-  background: #e7e7e8;
+  height: clamp(320px, 53vh, 610px);
+  border: 1px solid #e8e8ea;
   border-radius: var(--radius);
-}
-.product-stage .hero-environment {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 64%;
-  filter: grayscale(95%) contrast(.85) brightness(1.1);
+  background: radial-gradient(ellipse at 48% 33%, #fdfdfd 0%, #f2f2f4 57%, #e8e8eb 100%);
 }
 .product-stage .hero-device {
   position: absolute;
-  display: block;
+  top: 50%;
   left: 50%;
-  bottom: 1.8%;
-  width: min(80%, 739px);
-  height: 108%;
+  width: min(85%, 820px);
+  height: 99%;
   max-width: none;
   object-fit: contain;
-  transform: translateX(-50%);
-  filter: drop-shadow(1px 12px 13px #15141547);
+  transform: translate(-55%, -55%);
+  filter: grayscale(1);
 }
 .product-stage figcaption {
   position: absolute;
-  right: 18px;
-  bottom: 16px;
-  padding: 5px 10px;
-  color: #363639;
-  background: #fffffff2;
-  border-radius: 999px;
-  font-size: 11px;
-  line-height: 1.4;
+  inset: auto clamp(13px, 2vw, 29px) 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 12px;
 }
-.product-stage figcaption::before { content: ""; display: inline-block; vertical-align: .125em; width: 6px; height: 6px; background: var(--sand); border-radius: 50%; margin-inline-end: 5px; }
+.product-stage figcaption > span::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-end: 6px; border-radius: 50%; vertical-align: .12em; background: var(--sand); }
+.product-stage figcaption .text-link { color: var(--moss); font-size: 13px; }
 .product-specs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -373,9 +364,9 @@ footer { margin-top: clamp(52px, 7vw, 105px); padding: 23px 0 27px; border-top: 
   .hero-actions { margin-top: 15px; gap: 4px 18px; }
   .hero-actions .btn { min-height: 44px; padding-inline: 16px; }
   .product-stage { height: clamp(252px, 67vw, 456px); }
-  .product-stage .hero-environment { object-position: 58% 64%; }
-  .product-stage .hero-device { width: 99%; height: 101%; bottom: 2%; }
-  .product-stage figcaption { right: 10px; bottom: 10px; font-size: 10px; }
+  .product-stage .hero-device { top: calc(50% - 9px); width: 96%; height: calc(100% - 27px); }
+  .product-stage figcaption { bottom: 3px; font-size: 11px; }
+  .product-stage figcaption .text-link { font-size: 12px; }
   .product-specs { gap: 5px; }
   .product-specs dt { font-size: clamp(14px, 4vw, 20px); }
   .overview-nav { margin-top: 6px; }
