@@ -485,24 +485,48 @@ const modelStart = document.getElementById('model-start');
 const modelMessage = document.getElementById('model-message');
 let requestedModel = false;
 
-function startHomepageModel() {
+function offerModelRetry() {
+  requestedModel = false;
+  modelViewport.dataset.state = 'fallback';
+  modelMessage.textContent = '模型暂未加载，可重试或先看样机预览。';
+  modelStart.textContent = '重试加载';
+  modelStart.hidden = false;
+}
+
+async function startHomepageModel() {
   if (requestedModel) return;
   requestedModel = true;
   modelStart.hidden = true;
   modelViewport.dataset.state = 'loading';
   modelMessage.hidden = false;
   modelMessage.textContent = '正在载入 Rhino 模型…';
-  const modelScript = document.createElement('script');
-  modelScript.src = '/banban-desk-demo/media/model.js?v=homepage-3d';
-  modelScript.addEventListener('error', () => {
-    modelScript.remove();
-    requestedModel = false;
-    modelViewport.dataset.state = 'fallback';
-    modelMessage.textContent = '三维暂未加载，可继续看样机预览。';
-    modelStart.textContent = '重试加载';
-    modelStart.hidden = false;
-  }, {once:true});
-  document.body.append(modelScript);
+  const modelURL = '/banban-desk-demo/media/model.js?v=edition-retry';
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const deadline = setTimeout(() => controller.abort(), 14000);
+    try {
+      const response = await fetch(modelURL + (attempt ? '&retry=1' : ''), {signal:controller.signal});
+      if (!response.ok) throw new Error('Model script unavailable');
+      const source = await response.text();
+      const scriptURL = URL.createObjectURL(new Blob([source], {type:'text/javascript'}));
+      const script = document.createElement('script');
+      script.src = scriptURL;
+      script.addEventListener('load', () => URL.revokeObjectURL(scriptURL), {once:true});
+      script.addEventListener('error', () => {
+        URL.revokeObjectURL(scriptURL);
+        script.remove();
+        offerModelRetry();
+      }, {once:true});
+      document.body.append(script);
+      return;
+    } catch {
+      if (attempt === 0) modelMessage.textContent = '正在重新连接三维资源…';
+    } finally {
+      clearTimeout(deadline);
+    }
+  }
+  offerModelRetry();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
