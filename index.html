@@ -5,336 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="伴班是一台桌面墨水屏，把日期、温湿度与重要消息留在手边。用拨轮看详情，忙完一段，和墨团玩一会儿，或点一炷虚拟香。">
 <title>伴班 BANBAN · 陪你上班的桌面墨水屏</title>
-<style>
-:root {
-  color-scheme:light;
-  --ink:#141414;
-  --muted:#565656;
-  --line:#dedede;
-  --soft:#ededed;
-  --paper:#fff;
-  --page:#f7f7f7;
-  --round:"Alimama FangYuanTi VF","PingFang SC","Microsoft YaHei",sans-serif;
-  --text:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  font:16px/1.65 var(--text);
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink)}
-body.projecting{overflow:hidden}
-[hidden]{display:none!important}
-img{display:block;max-width:100%}
-h1,h2,h3,p,figure,dl,dd{margin:0}
-h1,h2,h3{font-family:var(--round);line-height:1.2;font-weight:740}
-a{color:inherit;text-decoration:none}
-button,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.wrap{width:min(1240px,calc(100% - 88px));margin-inline:auto}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-
-.site-top{background:var(--paper);border-bottom:1px solid var(--line)}
-.top-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.brand-link{flex:0 0 131px}
-.brand-link img{width:100%;height:auto}
-.site-nav{display:flex;gap:6px;align-items:center}
-.site-nav a{font:680 14px/1.25 var(--round);min-height:38px;display:grid;place-items:center;padding:8px 15px;border:1px solid transparent;border-radius:8px;white-space:nowrap}
-.site-nav a:hover{background:var(--soft)}
-.site-nav a[aria-current="page"]{background:var(--ink);color:#fff}
-.internal{font-size:13px;color:var(--muted);white-space:nowrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;gap:7px;padding:9px 15px;background:var(--paper);border:1px solid var(--line);border-radius:8px;font:680 14px/1.3 var(--round);white-space:nowrap}
-.btn:hover{background:var(--soft);border-color:#b7b7b7}
-.btn:active{transform:translateY(1px)}
-.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.primary:hover{background:#373737;border-color:#373737}
-
-.product-intro{
-  margin-top:36px;
-  min-height:438px;
-  overflow:hidden;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
-  border:1px solid var(--line);
-  border-radius:19px;
-  background:var(--paper);
-}
-.product-copy{padding:clamp(25px,4vw,60px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-.product-copy h1{font-size:clamp(33px,4.1vw,65px);letter-spacing:-.061em;line-height:1.09;white-space:nowrap}
-.product-copy>p{font-size:16px;max-width:32em;line-height:1.85;color:var(--muted);margin-top:17px}
-.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:25px}
-.hero-actions .btn{padding-inline:17px}
-.product-specs{margin-top:30px;padding-top:19px;border-top:1px solid var(--line);width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.product-specs dt{font:740 clamp(13px,1.42vw,18px)/1.3 var(--round)}
-.product-specs dd{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.35}
-.product-stage{isolation:isolate;position:relative;min-width:0;display:grid;place-items:center;background:#e9e9e9;overflow:hidden}
-.product-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 44% 42%,#f8f8f8 4%,#e4e4e4 88%)}
-.product-stage img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;padding:12px 14px 23px;filter:grayscale(1)}
-.product-stage figcaption{position:absolute;right:20px;bottom:16px;color:var(--muted);font-size:12px}
-.overview-nav{display:flex;gap:8px;margin:15px 0 0}
-.overview-nav a{background:var(--paper);border:1px solid var(--line);font:680 14px/1.25 var(--round);padding:9px 15px;border-radius:8px;min-height:39px;display:flex;align-items:center;gap:4px}
-.overview-nav a:hover{background:var(--soft)}
-.overview-nav span{font-size:12px;color:var(--muted)}
-.product-section{margin-top:76px;scroll-margin-top:22px}
-.section-head{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.05fr);align-items:end;gap:18px;margin-bottom:22px}
-.heading{font-size:clamp(31px,3.6vw,50px);letter-spacing:-.05em}
-.heading:focus:not(:focus-visible),#intro-title:focus:not(:focus-visible){outline:none}
-.section-head p,.heading-copy{color:var(--muted);font-size:15px;max-width:54em;line-height:1.75}
-.section-head p{justify-self:end}
-.concept-grid,.home-vi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.concept-card,.vi-card{display:grid;grid-template-rows:auto 1fr;overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
-.concept-sample{min-height:145px;background:var(--soft);display:flex;align-items:center;justify-content:center;padding:15px 18px;overflow:hidden}
-.date-sample img{border-radius:10px;width:100%;height:auto;max-height:105px;object-fit:contain;background:#000}
-.dial-sample{display:flex;flex-direction:column;gap:11px}
-.dial-sample img{width:min(100%,312px);background:#fdfdfd;border-radius:7px}
-.dial-cues{width:min(100%,312px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.dial-cues span{padding:6px 2px;border-radius:4px;border:1px solid #c8c8c8;background:#fafafa;color:var(--ink);font:620 12px/1.15 var(--round);text-align:center;white-space:nowrap}
-.cat-sample img{width:min(100%,270px);max-height:114px;object-fit:contain;border-radius:8px}
-.concept-text,.vi-card-text{padding:18px 18px 22px}
-.concept-text h3,.vi-card h3,.model-notes h2,.vi-lead h2,.vi-block h2,.discussion h2{font-size:22px;letter-spacing:-.028em}
-.concept-text p,.vi-card p,.feature-copy p,.model-notes p,.vi-lead p,.vi-block p{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.7}
-.vi-abbr{font-size:.43em;vertical-align:middle;font-weight:680;letter-spacing:0;color:var(--muted)}
-.home-vi{margin-bottom:15px}
-.home-logo-display,.home-season,.home-palette{height:142px;background:var(--soft);display:grid;align-items:center;justify-items:center;overflow:hidden;padding:15px}
-.home-logo-display img{width:84%;max-width:284px;mix-blend-mode:multiply}
-.home-season img{width:100%;height:112px;object-fit:contain}
-.home-palette{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:4px}
-.home-palette span{width:100%;border-radius:5px;background:var(--tone);display:grid;place-items:end center;padding:8px 2px;border:1px solid #d2d2d2;color:var(--ink);font:660 12px/1.25 var(--round);white-space:nowrap}
-.home-palette span:nth-child(-n+2){color:#fff;border-color:transparent}
-
-.view-heading{margin:30px 0 23px}
-.heading-copy{margin-top:9px}
-.editorial-head{padding-bottom:20px;border-bottom:1px solid var(--line)}
-.vi-lead{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:30px;align-items:center;margin-top:28px}
-.mark-samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden;border-radius:12px;border:1px solid var(--line)}
-.mark-samples figure{min-height:176px;display:grid;place-items:center;gap:9px;background:var(--soft);padding:22px;font-size:13px}
-.mark-samples img{width:85%;mix-blend-mode:multiply;align-self:end}
-.mark-samples figcaption{align-self:start}
-.mark-samples .reverse{background:var(--ink);color:#fff}
-.mark-samples .reverse img{filter:invert(1);mix-blend-mode:screen}
-.vi-block{margin-top:34px;padding-top:25px;border-top:1px solid var(--line)}
-.palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:15px 0}
-.palette div{display:grid;gap:2px}
-.swatch{height:73px;background:var(--sample);border:1px solid #d3d3d3;border-radius:7px}
-.palette strong{font:720 15px/1.5 var(--round)}
-.palette small,.type-sample small{font-size:12px;color:var(--muted)}
-.vi-type{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:27px;align-items:center}
-.type-sample{display:grid;gap:4px;padding:17px 22px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
-.type-sample span:first-child{font:740 43px/1.15 var(--round)}
-.type-sample span:nth-child(2){font:690 24px/1.3 var(--round);font-variant-numeric:tabular-nums}
-.art-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.art-catalog figure{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px;display:grid;justify-items:center}
-.art-catalog img{object-fit:contain;width:100%;aspect-ratio:1}
-.art-catalog figcaption{border-top:1px solid var(--line);padding-top:9px;width:100%;font-size:13px;color:var(--muted)}
-
-.model-layout{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(208px,1fr);gap:20px;align-items:start}
-.model-card{min-width:0;border:1px solid var(--line);background:var(--soft);border-radius:13px;overflow:hidden}
-.model-viewport{height:clamp(315px,41vw,510px);position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 48% 35%,#fafafa 10%,#e3e3e3 88%)}
-.model-viewport canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
-.model-viewport canvas:active{cursor:grabbing}
-.model-viewport>img{width:100%;height:100%;padding:13px;position:absolute;inset:0;object-fit:contain}
-.model-viewport[data-state="ready"]>img{visibility:hidden}
-.model-viewport[data-state="fallback"] canvas{display:none}
-#model-message{position:absolute;bottom:10px;left:10px;padding:3px 8px;background:#ffffffeb;border-radius:4px;z-index:1;font-size:13px}
-#model-message:empty{display:none}
-.model-actions{min-width:0;margin:0;padding:14px 16px;border:0;border-top:1px solid var(--line);background:#f3f3f3}
-.model-buttons,.model-inputs{display:flex;gap:7px;flex-wrap:wrap}
-.model-inputs{justify-content:space-between;align-items:center;margin-top:12px;gap:9px 21px}
-.model-buttons button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.model-actions:disabled .btn{opacity:.46;cursor:default}
-.model-actions .btn{min-height:37px;padding:7px 12px;font-size:13px}
-.explode-control,.screen-control{display:flex;gap:7px;align-items:center;font-size:13px}
-.explode-control input{width:clamp(90px,11vw,170px);accent-color:var(--ink);margin:0}
-.explode-control output{min-width:4.6em;font-size:12px;color:var(--muted)}
-.screen-control select{background:var(--paper);padding:5px 8px;border:1px solid var(--line);border-radius:6px}
-.model-notes img{aspect-ratio:4/3;width:100%;object-fit:cover;object-position:center 61%;border-radius:12px}
-.model-notes figcaption{font-size:12px;color:var(--muted);margin:7px 0 14px}
-.model-notes .btn{margin-top:14px}
-
-.workbench{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,3.18fr);gap:17px;align-items:start}
-.guide{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:21px 17px}
-.guide .kicker{font:690 13px/1.5 var(--round);color:var(--muted)}
-.guide h2{font-size:25px;margin:7px 0 9px;letter-spacing:-.04em}
-.guide p,.guide ol{font-size:14px;line-height:1.68}
-.guide p{color:var(--muted)}
-.guide ol{padding-left:20px;margin:13px 0 16px}
-.guide li+li{margin-top:7px}
-.guide .chapter-actions{display:flex;gap:7px;flex-wrap:wrap}
-.guide .chapter-actions .btn{min-height:36px;padding-inline:9px;font-size:13px;white-space:normal;text-align:left}
-.guide .speaker-point{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
-.guide .speaker-point b{display:block;color:var(--ink);margin-bottom:2px}
-.stage{min-width:0;border:1px solid #dadada;border-radius:13px;overflow:hidden;background:#e8e8e8}
-.stage-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;background:var(--ink);color:#fff}
-.stage-title{font:700 15px/1.32 var(--round)}
-.stage-title span{display:inline-block;color:#d6d6d6;font-size:12px;font-weight:500;margin-left:5px}
-.stage-buttons{display:flex;gap:6px;flex-wrap:wrap}
-.stage-buttons .btn{font-size:12px;min-height:34px;padding:5px 10px;background:transparent;border-color:#737373;color:#fff}
-.stage-buttons .btn:hover{background:#3e3e3e;border-color:#999}
-.stage-buttons .btn:focus-visible{outline-color:#fff}
-.stage iframe{display:block;width:100%;height:615px;border:0;background:transparent}
-.stage.projection{position:fixed;inset:0;z-index:10;border-radius:0;border:0;overflow:auto;overscroll-behavior:contain}
-.stage.projection iframe{max-width:1010px;margin-inline:auto}
-.stage-help{color:var(--muted);font-size:12px;text-align:right;margin:8px 1px 0}
-
-.status-header{padding-bottom:18px;border-bottom:1px solid var(--line)}
-.status-band{padding:23px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(170px,.55fr) minmax(0,1.45fr);gap:21px}
-.status-band h2{font-size:19px}
-.status-band p,.status-band ul{font-size:14px;color:var(--muted)}
-.status-band ul{margin:8px 0 0;padding-left:1.2em}
-.status-band li+li{margin-top:4px}
-.preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:23px}
-.preview-grid figure{overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:11px}
-.preview-grid img{width:100%;aspect-ratio:5/3;object-fit:contain;background:white}
-.preview-grid figcaption{padding:8px 12px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-.discussion{margin-top:27px;padding:21px 23px;background:var(--ink);color:#fff;border-radius:12px}
-.discussion p{font-size:14px;color:#dedede;margin-top:6px}
-footer{margin-top:64px;padding:16px 0 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-@media(max-width:1030px){
-  .wrap{width:calc(100% - 52px)}
-  .product-intro{min-height:370px}
-  .product-copy h1{font-size:clamp(34px,4.35vw,52px)}
-  .product-copy{padding:30px 24px}
-  .workbench{grid-template-columns:minmax(198px,1fr) minmax(0,2.8fr);gap:13px}
-}
-@media(max-width:780px){
-  .wrap{width:calc(100% - 32px)}
-  .top-inner{min-height:0;display:grid;grid-template-columns:106px 1fr;padding:10px 0 7px;gap:8px 14px}
-  .site-nav{grid-row:2;grid-column:span 2;justify-content:space-between;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-  .site-nav a{padding:5px 4px;min-height:34px;font-size:13px}
-  .internal{justify-self:end}
-  .product-intro{grid-template-columns:minmax(0,1fr);margin-top:20px;border-radius:13px}
-  .product-copy{padding:25px 19px 21px}
-  .product-copy h1{font-size:clamp(30px,8vw,49px)}
-  .product-copy>p{margin-top:9px;font-size:15px}
-  .product-specs{margin-top:20px;padding-top:13px}
-  .hero-actions{margin-top:17px}
-  .product-stage{min-height:clamp(210px,61vw,365px)}
-  .product-stage img{padding:4px 10px 16px}
-  .product-stage figcaption{bottom:8px;left:10px;right:auto;font-size:11px}
-  .overview-nav{margin-top:10px;gap:5px}
-  .overview-nav a{font-size:13px;padding:7px 10px;min-height:34px}
-  .product-section{margin-top:51px}
-  .section-head{grid-template-columns:minmax(0,1fr);gap:7px;margin-bottom:16px}
-  .section-head p{justify-self:start;font-size:14px}
-  .concept-grid,.home-vi{gap:9px}
-  .concept-sample{padding:9px;min-height:108px}
-  .concept-text,.vi-card-text{padding:13px 11px}
-  .concept-text h3,.vi-card h3{font-size:18px}
-  .screen-column{grid-row:1}
-  .mark-samples figure{min-height:131px;padding:12px}
-  .stage-help{text-align:left}
-}
-@media(max-width:550px){
-  .concept-grid,.home-vi{grid-template-columns:minmax(0,1fr)}
-  .concept-card,.vi-card{grid-template-columns:minmax(115px,.73fr) minmax(0,1fr);grid-template-rows:1fr;align-items:stretch}
-  .concept-sample{min-height:111px}
-  .concept-text,.vi-card-text{align-self:center}
-  .concept-text p,.vi-card p{font-size:13px;margin-top:5px}
-  .dial-cues span{font-size:9px;padding:4px 0}
-  .home-palette,.home-logo-display,.home-season{height:100%;min-height:105px;padding:7px}
-  .home-palette span{font-size:10px;padding:5px 1px}
-  .home-season img{height:100%;max-height:107px}
-  .art-catalog{gap:6px}
-  .art-catalog figure{padding:5px}
-  .art-catalog figcaption{font-size:11px}
-  .palette{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .status-band,.preview-grid{grid-template-columns:minmax(0,1fr);gap:7px}
-  .stage-top{padding:9px}
-  footer{margin-top:44px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-@media print{.site-nav,.btn,footer,#demo,.overview-nav{display:none!important}.wrap{width:100%}.product-intro{break-inside:avoid;print-color-adjust:exact}}
-.site-nav a[aria-current="location"],.overview-nav a[aria-current="location"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.overview-nav a[aria-current="location"] span{color:inherit}
-.product-intro{grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);min-height:460px}
-.product-copy{padding:clamp(27px,3.75vw,57px)}
-.product-copy h1{font-size:clamp(34px,3.94vw,60px)}
-.product-copy>.product-lede{font:700 clamp(15px,1.48vw,22px)/1.45 var(--round);margin-top:15px;color:var(--ink);letter-spacing:-.018em}
-.product-copy>.product-description{margin-top:9px;font-size:15px;line-height:1.77}
-.product-stage img{padding:6px 16px 21px}
-.concept-text h3{font-size:21px}
-.work-sample img{width:100%;height:auto;max-width:335px;max-height:109px;object-fit:contain;border-radius:9px}
-.design-principles{display:grid;grid-template-columns:minmax(125px,.22fr) minmax(0,1.78fr);gap:16px;margin-top:13px;padding:20px 23px;border:1px solid var(--line);background:var(--paper);border-radius:13px}
-.design-principles h3,.proof-card h3,.vi-application h2{font-size:22px;letter-spacing:-.026em}
-.design-principles p,.proof-card p,.vi-application p{font-size:14px;color:var(--muted);margin-top:7px}
-.design-principles dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.design-principles dl div{padding-left:13px;border-left:1px solid var(--line)}
-.design-principles dt,.proof-card dt{font:690 16px/1.35 var(--round)}
-.design-principles dd,.proof-card dd{font-size:13px;color:var(--muted);margin-top:5px}
-.proof-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:15px;align-items:stretch}
-.proof-photo{display:grid;grid-template-rows:1fr auto;overflow:hidden;min-height:268px;background:var(--soft);border:1px solid var(--line);border-radius:14px}
-.proof-photo img{width:100%;height:100%;max-height:386px;min-height:235px;object-fit:cover;object-position:center 59%}
-.proof-photo figcaption{padding:9px 13px;background:var(--paper);color:var(--muted);font-size:13px}
-.proof-card{padding:21px 24px;border:1px solid var(--line);background:var(--paper);border-radius:14px}
-.proof-card p{font-size:15px;line-height:1.7}
-.proof-card dl{margin:13px 0 16px}
-.proof-card dl div{padding:11px 0;border-top:1px solid var(--line)}
-.proof-card dl div:last-child{border-bottom:1px solid var(--line)}
-.vi-application{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:23px;align-items:center}
-.vi-application img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
-.vi-application .btn{margin-top:12px}
-.vi-header h1{font-size:clamp(33px,4vw,55px)}
-.vi-header .heading-copy{max-width:47em}
-@media(max-width:1030px){
-  .product-intro{min-height:403px}
-  .product-copy{padding:24px 20px}
-}
-@media(max-width:780px){
-  .product-intro,.proof-layout,.vi-application,.design-principles{grid-template-columns:minmax(0,1fr)}
-  .product-copy{padding:22px 18px 19px}
-  .product-copy>.product-lede{font-size:16px;margin-top:9px}
-  .product-copy>.product-description{font-size:14px}
-  .product-copy h1{font-size:clamp(30px,8vw,49px)}
-  .product-stage img{padding:3px 10px 16px}
-  .concept-text h3{font-size:18px}
-  .proof-photo img{min-height:190px;max-height:300px}
-  .design-principles{gap:14px;padding:14px}
-  .design-principles dl div{padding-left:8px}
-}
-@media(max-width:440px){
-  .overview-nav a{padding-inline:8px;white-space:nowrap;font-size:12px}
-  .overview-nav{gap:4px}
-  .design-principles dl{gap:7px}
-  .design-principles dt{font-size:14px}
-  .design-principles dd{font-size:12px}
-  .proof-card{padding:15px}
-}
-.desk-scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.desk-scene{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:21px 22px}
-.desk-scene h3,.companion-text h3{font-size:clamp(22px,2.05vw,30px);letter-spacing:-.038em}
-.desk-scene p,.companion-text p{margin-top:9px;font-size:15px;line-height:1.75;color:var(--muted)}
-.sample-note{margin-top:8px;color:var(--muted);font-size:12px}
-.companion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.companion-card{min-width:0;overflow:hidden;display:grid;grid-template-rows:214px 1fr;border:1px solid var(--line);border-radius:15px;background:var(--paper)}
-.pose-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:10px;padding:17px 19px;background:var(--soft)}
-.pose-strip figure{display:grid;justify-items:center;gap:3px;text-align:center}
-.pose-strip img{width:auto;height:auto;aspect-ratio:1;object-fit:contain}
-.pose-strip figcaption{font:670 13px/1.25 var(--round);color:var(--muted)}
-.incense-artwork{display:grid;align-items:center;justify-items:center;overflow:hidden;background:#000}
-.incense-artwork img{width:auto;height:100%;max-height:209px;object-fit:contain}
-.companion-text{display:flex;flex-direction:column;align-items:flex-start;padding:20px 22px 22px}
-.companion-actions{display:flex;gap:7px;flex-wrap:wrap;padding-top:17px;margin-top:auto}
-.pose-guide{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:13px}
-.pose-guide figure{padding:9px;border-radius:9px;background:var(--paper);border:1px solid var(--line);display:grid;justify-items:center}
-.pose-guide img{aspect-ratio:1;object-fit:contain;width:100%;height:auto}
-.pose-guide figcaption{color:var(--muted);font-size:13px;margin-top:5px;text-align:center}
-#motuan{scroll-margin-top:22px}
-@media(max-width:780px){
-  .companion-grid{grid-template-columns:minmax(0,1fr)}
-  .companion-card{grid-template-rows:190px auto}
-  .desk-scene{padding:15px}
-  .companion-text{padding:17px 15px}
-  .pose-guide{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-@media(max-width:500px){
-  .desk-scenes{grid-template-columns:minmax(0,1fr);gap:9px}
-  .companion-card{grid-template-rows:146px auto}
-  .pose-strip{padding:10px;gap:6px}
-  .pose-strip figcaption,.pose-guide figcaption{font-size:12px}
-  .pose-guide{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-}
-#identity .art-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
-#identity .art-catalog img{width:100%;max-height:324px}
-@media(max-width:500px){#identity .art-catalog img{max-height:184px}}
-</style>
+<link rel="stylesheet" href="/banban-desk-demo/media/site-brand.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="伴班 BANBAN">
 <meta property="og:title" content="伴班 BANBAN · 陪你上班的桌面墨水屏">
@@ -362,101 +33,99 @@ footer{margin-top:64px;padding:16px 0 22px;border-top:1px solid var(--line);font
 </header>
 <main class="wrap">
   <section id="overview" aria-labelledby="intro-title">
-    <section class="product-intro" aria-labelledby="intro-title">
-      <div class="product-copy">
-        <h1 id="intro-title" tabindex="-1">伴班，陪你上班</h1>
-        <p class="product-lede">一台放在显示器旁的桌面墨水屏。</p>
-        <p class="product-description">早上坐下，伴班把日期和温湿度摆在你眼前。赶进度时，抬眼看看有没有重要消息，拨一下就能读详情。忙完一段，墨团还在桌边等你。也可以给自己点一炷虚拟香，好好歇一会儿。</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#demo/home">在线体验伴班</a>
-          <a class="btn" href="#overview/companionship">认识墨团</a>
+    <section class="product-intro full-bleed" aria-labelledby="intro-title">
+      <div class="hero-inner">
+        <div class="product-copy">
+          <p class="product-category"><span class="red-mark" aria-hidden="true"></span> 伴班 BANBAN · 桌面墨水屏</p>
+          <h1 id="intro-title" tabindex="-1"><span>伴班，</span><span>陪你上班。</span></h1>
+          <p class="product-description">抬眼看看今天，拨一下读消息。等你忙完手头的事，墨团还在桌边。</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#demo/home">在线体验伴班 <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#overview/pet-story">认识墨团 <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
+        <figure class="product-stage">
+          <img src="/banban-desk-demo/media/98419af5652e729b.png" alt="伴班的三维外观，黑色机身里的墨水屏显示日期、消息和墨团" width="820" height="650" fetchpriority="high">
+          <figcaption>伴班 Rhino 样机渲染</figcaption>
+        </figure>
         <dl class="product-specs">
           <div><dt>3.97 英寸</dt><dd>800 × 480 墨水屏</dd></div>
-          <div><dt>实体拨轮</dt><dd>旋转、按压与返回</dd></div>
+          <div><dt>实体拨轮</dt><dd>旋转选项、按下确认</dd></div>
           <div><dt>手机协作</dt><dd>配网与资料录入</dd></div>
         </dl>
       </div>
-      <figure class="product-stage">
-        <img src="/banban-desk-demo/media/98419af5652e729b.png" alt="伴班的三维外观，黑色机身里的墨水屏显示日期、消息和墨团" fetchpriority="high">
-        <figcaption>伴班外观 · Rhino 样机模型</figcaption>
+    </section>
+
+    <nav class="overview-nav" aria-label="产品介绍章节">
+      <a href="#overview/concept">设计理念</a>
+      <a href="#overview/companionship">墨团与上香</a>
+      <a href="#overview/progress">原型与试用</a>
+    </nav>
+
+    <section class="product-section chapter concept" id="concept" aria-labelledby="design-title">
+      <div class="chapter-copy">
+        <p class="chapter-category">设计理念</p>
+        <h2 class="chapter-title" id="design-title" tabindex="-1">手上正忙，<br>抬眼看一眼。</h2>
+        <p>把伴班放在显示器旁，日期、室内温湿度和工作消息就有了固定的位置。看见一条需要处理的摘要，转动拨轮选中，按一下读详情，双击就能回到刚才的位置。</p>
+        <p>配网、填资料这些需要打字的事交给手机，设备上只做最后一步确认。</p>
+        <a class="text-link" href="#demo/home">试试抬眼扫读 <span aria-hidden="true">↗</span></a>
+        <p class="sample-note">网页演示采用示例消息与天气数据，钉钉同步和室外天气服务正在准备接入。</p>
+      </div>
+      <figure class="chapter-image concept-image">
+        <img src="/banban-desk-demo/media/953d185bf23c7c5e.jpg" alt="伴班实拍，深色外壳纹理和浅灰墨水屏" loading="lazy" width="427" height="760">
+        <figcaption>深色外壳与浅灰墨水屏 · 样机实拍</figcaption>
       </figure>
     </section>
 
-    <nav class="overview-nav" aria-label="首页章节">
-      <a href="#overview/concept">使用场景</a>
-      <a href="#overview/companionship">墨团与上香</a>
-      <a href="#overview/progress">原型与验证</a>
-    </nav>
+    <section class="product-section companionship full-bleed" id="companionship" aria-labelledby="companion-title">
+      <div class="companion-inner">
+        <div class="incense-scene">
+          <div class="incense-artwork" aria-hidden="true">
+            <img src="/banban-desk-demo/media/5a6a58f4cc9a6f22.png" alt="" width="313" height="184" loading="lazy">
+          </div>
+          <div class="chapter-copy">
+            <p class="chapter-category"><span class="red-mark" aria-hidden="true"></span> 虚拟上香</p>
+            <h2 class="chapter-title" id="companion-title" tabindex="-1">忙完一段，<br>歇一会儿吧。</h2>
+            <p>开完会，或脑子还在转个不停的时候，选一个心愿，给自己留 15、30 或 60 分钟。看着香一点点燃尽，顺便放松一下肩膀。</p>
+            <p>临时有事可以提前结束。想回看时，翻翻上香记录就好。</p>
+            <a class="text-link" href="#demo/incense">体验虚拟上香 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
 
-    <section class="product-section" id="concept" aria-labelledby="design-title">
-      <header class="section-head">
-        <h2 class="heading" id="design-title" tabindex="-1">忙的时候，有伴班照看</h2>
-        <p>在键盘和水杯之间给它留个位子。那些几秒就能确认的事情，抬眼或拨一下就能接着看。</p>
-      </header>
-      <div class="desk-scenes">
-        <article class="desk-scene"><h3>坐到工位，先看看今天</h3><p>室内多少度？下班时要带伞吗？日期和室内温湿度就放在首页，要外出时再拨到天气。一天从几个简单的答案开始。</p></article>
-        <article class="desk-scene"><h3>手上正忙，顺便扫一眼消息</h3><p>@我、邮件和聊天摘要各有固定位置。看见需要你处理的那一条，再按下拨轮读上下文，读完回到手头的事。</p></article>
-      </div>
-      <article class="design-principles" aria-labelledby="principles-title">
-        <h3 id="principles-title">设计理念</h3>
-        <dl>
-          <div><dt>抬眼扫读</dt><dd>大数字先交代日期和温度，摘要只留需要判断的线索。</dd></div>
-          <div><dt>拨轮确认</dt><dd>旋转选项、单击进入、双击返回，回来还能找到刚才的位置。</dd></div>
-          <div><dt>手机填写</dt><dd>Wi-Fi、个人资料和授权交给手机，在设备上核对结果。</dd></div>
-        </dl>
-      </article>
-      <p class="sample-note">网页使用示例消息和天气数据。实际钉钉同步与室外天气服务待接入。</p>
-    </section>
-
-    <section class="product-section" id="companionship" aria-labelledby="companion-title">
-      <header class="section-head">
-        <h2 class="heading" id="companion-title" tabindex="-1">忙完一段，歇口气吧</h2>
-        <p>进度表里没有的那几分钟，也可以留给自己。墨团陪你玩一会儿，虚拟上香帮你把手头的忙碌轻轻放下。</p>
-      </header>
-      <div class="companion-grid">
-        <article class="companion-card" aria-labelledby="pet-title">
-          <div class="pose-strip"><figure><img src="/banban-desk-demo/media/9e82c0d9c9e155d1.webp" alt="墨团，抬爪打招呼" width="240" height="240" loading="lazy"><figcaption>抬爪打招呼</figcaption></figure><figure><img src="/banban-desk-demo/media/09984d23befc14fb.webp" alt="墨团，被摸摸头" width="240" height="240" loading="lazy"><figcaption>被摸摸头</figcaption></figure><figure><img src="/banban-desk-demo/media/c38b01eb6459be1b.webp" alt="墨团，打个盹" width="240" height="240" loading="lazy"><figcaption>打个盹</figcaption></figure><figure><img src="/banban-desk-demo/media/67c68368833c242b.webp" alt="墨团，伸个懒腰" width="240" height="240" loading="lazy"><figcaption>伸个懒腰</figcaption></figure></div>
-          <div class="companion-text">
-            <h3 id="pet-title">墨团在小窝等你</h3>
-            <p>它有抬爪打招呼的样子，也有眯着眼、困得打盹的时候。开完一个会、交完一份稿，来喂一点零食，或者陪它玩一局找零食。几秒钟的小互动，也能换来一个笑脸。</p>
-            <p>打卡、照料和陪玩可以领取亲密度。随着一点点积累，给它换个窗景或布置小窝。那些一起打过卡的日子，都会记在成长手账里。</p>
-            <div class="companion-actions">
-              <a class="btn primary" href="#demo/pet">去找墨团</a>
-              <a class="btn" href="/banban-desk-demo/vi/#motuan">看全部墨团形象</a>
+        <article class="pet-scene" id="pet-story" aria-labelledby="pet-title">
+          <div class="chapter-copy">
+            <p class="chapter-category">桌边伙伴</p>
+            <h3 class="chapter-title" id="pet-title" tabindex="-1"><span>墨团在小窝</span><span>等你。</span></h3>
+            <p>它会抬爪打招呼，也会困得打个盹。交完一份稿，来喂它一点零食、摸摸头，或者陪它玩一局找零食。</p>
+            <p>每天打卡、照料和陪玩时，亲密度会一点点增加。给它换个窗景，布置小窝，再到成长手账里看看一起待过的日子。</p>
+            <div class="chapter-actions">
+              <a class="btn primary" href="#demo/pet">去找墨团 <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="/banban-desk-demo/vi/#motuan">看全部墨团形象</a>
             </div>
           </div>
-        </article>
-        <article class="companion-card" aria-labelledby="incense-title">
-          <div class="incense-artwork"><img src="/banban-desk-demo/media/5a6a58f4cc9a6f22.png" alt="伴班原有的白色香炉图案" width="313" height="184" loading="lazy"></div>
-          <div class="companion-text">
-            <h3 id="incense-title">点一炷虚拟香，安静坐一会儿</h3>
-            <p>周会结束，或脑子还在转个不停时，选一个心愿，设 15、30 或 60 分钟。看着计时一点点归零，就当给自己留了一段可以放松肩膀的时间。</p>
-            <p>临时有事，可以提前结束。想回看时，也有上香记录可以翻。网页可以直接体验选愿、计时和结束反馈。</p>
-            <div class="companion-actions"><a class="btn primary" href="#demo/incense">体验虚拟上香</a></div>
+          <div class="pose-strip" aria-label="墨团的四种姿态">
+            <figure class="pose-lead"><img src="/banban-desk-demo/media/9e82c0d9c9e155d1.webp" alt="墨团，抬爪打招呼" width="240" height="240" loading="lazy"><figcaption>抬爪打招呼</figcaption></figure>
+            <figure><img src="/banban-desk-demo/media/09984d23befc14fb.webp" alt="墨团，被摸摸头" width="240" height="240" loading="lazy"><figcaption>被摸摸头</figcaption></figure>
+            <figure><img src="/banban-desk-demo/media/c38b01eb6459be1b.webp" alt="墨团，打个盹" width="240" height="240" loading="lazy"><figcaption>打个盹</figcaption></figure>
+            <figure><img src="/banban-desk-demo/media/67c68368833c242b.webp" alt="墨团，伸个懒腰" width="240" height="240" loading="lazy"><figcaption>伸个懒腰</figcaption></figure>
           </div>
         </article>
       </div>
     </section>
-    <section class="product-section" id="progress" aria-labelledby="progress-title">
-      <header class="section-head">
-        <h2 class="heading" id="progress-title" tabindex="-1">原型与下一步</h2>
-        <p>伴班已做出可上屏的样机和能操作的网页原型。下一步是在真实工位里验证，哪些信息值得长期留在桌边。</p>
-      </header>
-      <div class="proof-layout">
-        <figure class="proof-photo">
-          <img src="/banban-desk-demo/media/175fc43e330ae2e7.webp" alt="用手指操作伴班样机顶部的拨轮" loading="lazy">
-          <figcaption>实机拨轮操作</figcaption>
-        </figure>
-        <article class="proof-card">
-          <h3>从样机走到工位试用</h3>
-          <p>桌面是一块始终在手边的位置。伴班想验证的是，一个专门负责扫读的入口，能不能让用户形成稳定的日常使用习惯。实体拨轮、手机协作和陪伴内容，都服务于这个判断。</p>
-          <dl>
-            <div><dt>目前可以看什么</dt><dd>外壳与底座样机、设备界面、拨轮流程，以及五个可操作的网页功能。</dd></div>
-            <div><dt>下一步验证什么</dt><dd>常看的信息、拨轮与墨水屏的响应，以及钉钉消息和室外天气接入后的日常价值。</dd></div>
-          </dl>
-          <a class="btn primary" href="#status">查看项目进度</a>
-        </article>
+
+    <section class="product-section chapter proof" id="progress" aria-labelledby="progress-title">
+      <figure class="chapter-image proof-photo">
+        <img src="/banban-desk-demo/media/175fc43e330ae2e7.webp" alt="用手指操作伴班样机顶部的拨轮" loading="lazy" width="398" height="326">
+        <figcaption>实机拨轮操作</figcaption>
+      </figure>
+      <div class="chapter-copy">
+        <p class="chapter-category">原型与试用</p>
+        <h2 class="chapter-title" id="progress-title" tabindex="-1">从样机，<br>走到工位试用。</h2>
+        <p>伴班已经做出了可上屏的样机和能操作的网页原型。接下来会在真实工位里观察，哪些信息会让人反复抬眼，拨轮与墨水屏的响应能否跟上日常节奏。</p>
+        <div class="chapter-actions">
+          <a class="btn primary" href="#status">查看项目进度 <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#model">看三维外观</a>
+        </div>
       </div>
     </section>
   </section>
@@ -549,7 +218,7 @@ footer{margin-top:64px;padding:16px 0 22px;border-top:1px solid var(--line);font
     </aside>
   </section>
 </main>
-<footer><div class="wrap">伴班 BANBAN · 产品介绍与交互演示</div></footer>
+<footer><div class="wrap">伴班 BANBAN · 桌面墨水屏</div></footer>
 
 <script>
 const iframe = document.getElementById('device');
@@ -673,7 +342,7 @@ function renderView() {
     }
     if (!iframe.hasAttribute('src')) startOriginal();
   }
-  const homeSection = nextView === 'overview' && ['concept','companionship','progress'].includes(rawChapter)
+  const homeSection = nextView === 'overview' && ['concept','companionship','pet-story','progress'].includes(rawChapter)
     ? document.getElementById(rawChapter) : null;
   for (const link of document.querySelectorAll('.overview-nav a')) {
     if (homeSection && link.hash === location.hash) link.setAttribute('aria-current','location');
@@ -683,7 +352,7 @@ function renderView() {
   const subsection = homeSection;
   if (subsection) {
     subsection.scrollIntoView({block:'start'});
-    subsection.querySelector('h2').focus({preventScroll:true});
+    subsection.querySelector('h2,h3').focus({preventScroll:true});
   } else if (activeView !== nextView || nextView === 'overview') {
     window.scrollTo(0, 0);
     if (activeView && activeView !== nextView) document.querySelector('#' + nextView + ' h1').focus({preventScroll:true});
