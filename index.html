@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="伴班是一台桌面墨水屏，把日期、温湿度与重要消息留在手边。用拨轮看详情，忙完一段，和墨团玩一会儿，或点一炷虚拟香。">
+<meta name="description" content="伴班是一台桌面墨水屏。首页可旋转查看样机，了解工作扫读、黄历、二十四节气、虚拟上香和墨团陪伴，并在线体验设备。">
 <title>伴班 BANBAN · 陪你上班的桌面墨水屏</title>
-<link rel="stylesheet" href="/banban-desk-demo/media/site-brand.css?v=product">
+<link rel="stylesheet" href="/banban-desk-demo/media/site-brand.css?v=edition">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="伴班 BANBAN">
 <meta property="og:title" content="伴班 BANBAN · 陪你上班的桌面墨水屏">
@@ -24,7 +24,6 @@
     <nav class="site-nav" aria-label="项目介绍导航">
       <a href="#overview" data-view="overview" aria-current="page">首页</a>
       <a href="/banban-desk-demo/vi/" data-view="identity">视觉识别</a>
-      <a href="#model" data-view="model">三维外观</a>
       <a href="#demo/home" data-view="demo">交互演示</a>
       <a href="#status" data-view="status">项目进度</a>
     </nav>
@@ -44,10 +43,34 @@
             <a class="btn secondary" href="#overview/pet-story">认识墨团 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure class="product-stage">
-          <img class="hero-device" src="/banban-desk-demo/media/98419af5652e729b.png" alt="伴班的三维外观，黑色机身里的墨水屏显示日期、消息和墨团" width="820" height="650" fetchpriority="high">
-          <figcaption><span>Rhino 样机渲染</span><a class="text-link" href="#model">旋转查看外观 <span aria-hidden="true">↗</span></a></figcaption>
-        </figure>
+        <section class="home-model" id="model" aria-labelledby="model-title">
+          <header class="home-model-heading">
+            <div><h2 id="model-title" tabindex="-1">三维外观</h2><p>Rhino 样机 · 旋转、换视角、看结构</p></div>
+            <button type="button" class="btn model-start" id="model-start">加载三维</button>
+          </header>
+          <div id="model-viewport" class="model-viewport" data-state="idle">
+            <img class="hero-device" src="/banban-desk-demo/media/98419af5652e729b.png" alt="伴班的三维外观，黑色机身里的墨水屏显示日期、消息和墨团" width="820" height="650" fetchpriority="high">
+            <p id="model-message" role="status"></p>
+          </div>
+          <fieldset class="model-actions" id="model-actions" disabled>
+          <legend class="sr-only">三维模型控制</legend>
+          <div class="model-buttons" aria-label="视角与缩放">
+            <button type="button" class="btn" data-camera="quarter" aria-pressed="true">前侧</button>
+            <button type="button" class="btn" data-camera="front" aria-pressed="false">正面</button>
+            <button type="button" class="btn" data-camera="side" aria-pressed="false">右侧</button>
+            <button type="button" class="btn" data-camera="rear" aria-pressed="false">背面</button>
+            <button type="button" class="btn" data-zoom=".88" aria-label="放大模型">+</button>
+            <button type="button" class="btn" data-zoom="1.14" aria-label="缩小模型">−</button>
+          </div>
+          <div class="model-inputs">
+            <div class="explode-control"><label for="model-separation">结构分解</label><input type="range" min="0" max="100" value="0" id="model-separation"><output id="separation-value" for="model-separation">组装</output></div>
+            <label class="screen-control" for="model-screen">屏幕样例
+              <select id="model-screen"><option value="home">首页</option><option value="almanac">黄历</option><option value="incense">上香</option><option value="weather">天气</option><option value="settings">设置</option></select>
+            </label>
+          </div>
+        </fieldset>
+          <p class="model-use">拖动旋转，用 + / − 缩放。可分解前壳、墨水屏、后盖与底座，也可切换屏幕样例。</p>
+        </section>
         <dl class="product-specs">
           <div><dt>3.97 英寸</dt><dd>800 × 480 墨水屏</dd></div>
           <div><dt>实体拨轮</dt><dd>旋转选项、按下确认</dd></div>
@@ -57,10 +80,49 @@
     </section>
 
     <nav class="overview-nav" aria-label="产品介绍章节">
+      <a href="#overview/almanac">伴班黄历</a>
+      <a href="#overview/solar-terms">二十四节气</a>
       <a href="#overview/concept">设计理念</a>
+      <a href="#overview/personas">用户画像</a>
       <a href="#overview/companionship">墨团与上香</a>
       <a href="#overview/progress">原型与试用</a>
     </nav>
+
+    <section class="product-section almanac-section" id="almanac" aria-labelledby="almanac-title">
+      <div class="almanac-lead">
+        <div class="chapter-copy">
+          <p class="chapter-category">伴班黄历</p>
+          <h2 class="chapter-title" id="almanac-title" tabindex="-1">抬眼看看，<br>今天怎么过。</h2>
+          <p>早上坐到工位，公历、星期、农历和干支都在一块墨水屏上。拨一下查看今日宜忌，再翻到节气页读时令提醒。</p>
+          <div class="chapter-actions">
+            <a class="btn primary" href="#demo/almanac">打开黄历演示 <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#overview/solar-terms">翻看二十四节气 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <figure class="almanac-frame">
+          <img src="/banban-desk-demo/media/almanac-screen.png" alt="伴班黄历设备画板，顶部为公历和农历，下方为今日宜忌、个人运势和节气详解" width="800" height="480" loading="lazy">
+          <figcaption>设备界面 · 黄历示例</figcaption>
+        </figure>
+      </div>
+      <dl class="almanac-features">
+        <div><dt>今日宜忌</dt><dd>首页显示宜、忌各有几项和前两条摘要。需要多看时按下拨轮，分别翻开「今日适宜」和「今日避免」，把它当作了解传统习俗的一页日历。</dd></div>
+        <div><dt>个人运势</dt><dd>资料就绪后，可在设备上浏览工作、人际和生活三个方面的内容。网页提供小满等示例资料，也能体验访客未填写资料时的提示。</dd></div>
+        <div><dt>节气详解</dt><dd>从节气卡片进入后可看插画、交节日期、节气特征和时令提醒。下一节气留在页面末尾，方便提前看看天气和生活节奏会怎么变。</dd></div>
+      </dl>
+      <p class="sample-note">黄历演示采用内置日期与内容。宜忌和运势为文化参考。</p>
+    </section>
+
+    <section class="product-section home-solar" id="solar-terms" aria-labelledby="solar-title">
+      <div class="season-lead">
+        <div><p class="chapter-category">二十四节气</p><h2 class="chapter-title" id="solar-title" tabindex="-1">一年二十四张画。</h2></div>
+        <p>从立春到大寒，伴班用同一套墨色插画记录四季。每张画保留原有的线条与留白，方便在墨水屏上辨认远近层次。</p>
+      </div>
+      <div class="solar-grid solar-preview"><figure class="solar-card" data-term="01"><img src="/banban-desk-demo/media/solar/term-01.webp" alt="立春节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>立春<span>春季</span></figcaption></figure><figure class="solar-card" data-term="10"><img src="/banban-desk-demo/media/solar/term-10.webp" alt="夏至节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>夏至<span>夏季</span></figcaption></figure><figure class="solar-card" data-term="16"><img src="/banban-desk-demo/media/solar/term-16.webp" alt="秋分节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>秋分<span>秋季</span></figcaption></figure><figure class="solar-card" data-term="21"><img src="/banban-desk-demo/media/solar/term-21.webp" alt="大雪节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>大雪<span>冬季</span></figcaption></figure></div>
+      <details class="solar-expand">
+        <summary>展开二十四节气图鉴</summary>
+        <div class="solar-gallery"><section class="solar-group"><h3>春季</h3><div class="solar-grid"><figure class="solar-card" data-term="01"><img src="/banban-desk-demo/media/solar/term-01.webp" alt="立春节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>立春</figcaption></figure><figure class="solar-card" data-term="02"><img src="/banban-desk-demo/media/solar/term-02.webp" alt="雨水节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>雨水</figcaption></figure><figure class="solar-card" data-term="03"><img src="/banban-desk-demo/media/solar/term-03.webp" alt="惊蛰节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>惊蛰</figcaption></figure><figure class="solar-card" data-term="04"><img src="/banban-desk-demo/media/solar/term-04.webp" alt="春分节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>春分</figcaption></figure><figure class="solar-card" data-term="05"><img src="/banban-desk-demo/media/solar/term-05.webp" alt="清明节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>清明</figcaption></figure><figure class="solar-card" data-term="06"><img src="/banban-desk-demo/media/solar/term-06.webp" alt="谷雨节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>谷雨</figcaption></figure></div></section><section class="solar-group"><h3>夏季</h3><div class="solar-grid"><figure class="solar-card" data-term="07"><img src="/banban-desk-demo/media/solar/term-07.webp" alt="立夏节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>立夏</figcaption></figure><figure class="solar-card" data-term="08"><img src="/banban-desk-demo/media/solar/term-08.webp" alt="小满节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>小满</figcaption></figure><figure class="solar-card" data-term="09"><img src="/banban-desk-demo/media/solar/term-09.webp" alt="芒种节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>芒种</figcaption></figure><figure class="solar-card" data-term="10"><img src="/banban-desk-demo/media/solar/term-10.webp" alt="夏至节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>夏至</figcaption></figure><figure class="solar-card" data-term="11"><img src="/banban-desk-demo/media/solar/term-11.webp" alt="小暑节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>小暑</figcaption></figure><figure class="solar-card" data-term="12"><img src="/banban-desk-demo/media/solar/term-12.webp" alt="大暑节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>大暑</figcaption></figure></div></section><section class="solar-group"><h3>秋季</h3><div class="solar-grid"><figure class="solar-card" data-term="13"><img src="/banban-desk-demo/media/solar/term-13.webp" alt="立秋节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>立秋</figcaption></figure><figure class="solar-card" data-term="14"><img src="/banban-desk-demo/media/solar/term-14.webp" alt="处暑节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>处暑</figcaption></figure><figure class="solar-card" data-term="15"><img src="/banban-desk-demo/media/solar/term-15.webp" alt="白露节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>白露</figcaption></figure><figure class="solar-card" data-term="16"><img src="/banban-desk-demo/media/solar/term-16.webp" alt="秋分节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>秋分</figcaption></figure><figure class="solar-card" data-term="17"><img src="/banban-desk-demo/media/solar/term-17.webp" alt="寒露节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>寒露</figcaption></figure><figure class="solar-card" data-term="18"><img src="/banban-desk-demo/media/solar/term-18.webp" alt="霜降节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>霜降</figcaption></figure></div></section><section class="solar-group"><h3>冬季</h3><div class="solar-grid"><figure class="solar-card" data-term="19"><img src="/banban-desk-demo/media/solar/term-19.webp" alt="立冬节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>立冬</figcaption></figure><figure class="solar-card" data-term="20"><img src="/banban-desk-demo/media/solar/term-20.webp" alt="小雪节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>小雪</figcaption></figure><figure class="solar-card" data-term="21"><img src="/banban-desk-demo/media/solar/term-21.webp" alt="大雪节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>大雪</figcaption></figure><figure class="solar-card" data-term="22"><img src="/banban-desk-demo/media/solar/term-22.webp" alt="冬至节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>冬至</figcaption></figure><figure class="solar-card" data-term="23"><img src="/banban-desk-demo/media/solar/term-23.webp" alt="小寒节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>小寒</figcaption></figure><figure class="solar-card" data-term="24"><img src="/banban-desk-demo/media/solar/term-24.webp" alt="大寒节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>大寒</figcaption></figure></div></section></div>
+      </details>
+    </section>
 
     <section class="product-section chapter concept" id="concept" aria-labelledby="design-title">
       <div class="chapter-copy">
@@ -72,8 +134,8 @@
         <p class="sample-note">网页演示采用示例消息与天气数据，钉钉同步和室外天气服务正在准备接入。</p>
       </div>
       <figure class="chapter-image concept-image">
-        <img src="/banban-desk-demo/media/953d185bf23c7c5e.jpg" alt="伴班实拍，深色外壳纹理和浅灰墨水屏" loading="lazy" width="427" height="760">
-        <figcaption>深色外壳与浅灰墨水屏 · 样机实拍</figcaption>
+        <img class="model-photo" src="/banban-desk-demo/media/model-side.jpg" alt="伴班 Rhino 样机右侧视角，含倾斜屏幕和底座猫爪" width="1022" height="643" loading="lazy">
+        <figcaption>侧面渲染 · 底座与观看角度</figcaption>
       </figure>
     </section>
 
@@ -113,10 +175,34 @@
       </div>
     </section>
 
+    <section class="product-section persona-section" id="personas" aria-labelledby="personas-title">
+      <div class="season-lead">
+        <div><p class="chapter-category">用户画像</p><h2 class="chapter-title" id="personas-title" tabindex="-1">谁会把伴班留在桌边。</h2></div>
+        <p>我们用三种工位情境来说明伴班适合谁，也为下一步试用划定观察范围。</p>
+      </div>
+      <div class="persona-grid">
+        <article>
+          <svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.3" cy="6.4" r="2.3"/><path d="M2.7 14c0-2.4 2-4 4.6-4s4.6 1.6 4.6 4H2.7Zm9-9.3a2.2 2.2 0 0 1 0 4.4m1.6 1.4a3.5 3.5 0 0 1 2.3 3.5"/></svg><h3>频繁协作的项目同事</h3>
+          <p>会上会下都在确认进度，手里同时开着好几个窗口。想先判断一条消息是否要立刻处理，再决定要不要切回聊天软件。</p>
+          <dl><dt>桌边怎么用</dt><dd>扫一眼摘要，用拨轮选中并查看详情。</dd></dl>
+        </article>
+        <article>
+          <svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M9 5.5V9l2.5 1.8"/></svg><h3>需要长时间专注的人</h3>
+          <p>设计师、开发者或写作者，希望把注意力留给正在做的事。坐下来先看日期与温湿度，完成一段工作再停一会。</p>
+          <dl><dt>桌边怎么用</dt><dd>抬眼扫读环境信息，休息时用虚拟上香做一次短暂停顿。</dd></dl>
+        </article>
+        <article>
+          <svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><ellipse cx="5" cy="7" rx="1.4" ry="1.8"/><ellipse cx="8" cy="4.7" rx="1.4" ry="1.8"/><ellipse cx="11.4" cy="5" rx="1.4" ry="1.8"/><ellipse cx="14" cy="8" rx="1.3" ry="1.65"/><path d="M5.7 12.7c0-1.7 2.2-3.9 3.6-3.9 1.5 0 3.6 2.2 3.6 3.9 0 1.2-1.3 1.8-2.5 1.2-.7-.3-1.4-.3-2.1 0-1.2.6-2.6 0-2.6-1.2Z"/></svg><h3>看重日常仪式感的人</h3>
+          <p>喜欢用节气感知季节，也愿意给桌上留个小伙伴。到工位先看看黄历，忙完一段再陪墨团玩一会。</p>
+          <dl><dt>桌边怎么用</dt><dd>翻节气、照料墨团，把几分钟留给自己。</dd></dl>
+        </article>
+      </div>
+    </section>
+
     <section class="product-section chapter proof" id="progress" aria-labelledby="progress-title">
-      <figure class="chapter-image proof-photo">
-        <img src="/banban-desk-demo/media/175fc43e330ae2e7.webp" alt="用手指操作伴班样机顶部的拨轮" loading="lazy" width="398" height="326">
-        <figcaption>实机拨轮操作</figcaption>
+      <figure class="chapter-image proof-render">
+        <img class="model-photo" src="/banban-desk-demo/media/model-rear.jpg" alt="伴班 Rhino 样机背部视角，含后盖和底座结构" width="1022" height="643" loading="lazy">
+        <figcaption>背面渲染 · 后盖与底座</figcaption>
       </figure>
       <div class="chapter-copy">
         <p class="chapter-category">原型与试用</p>
@@ -124,48 +210,20 @@
         <p>伴班已经做出了可上屏的样机和能操作的网页原型。接下来会在真实工位里观察，哪些信息会让人反复抬眼，拨轮与墨水屏的响应能否跟上日常节奏。</p>
         <div class="chapter-actions">
           <a class="btn primary" href="#status">查看项目进度 <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#model">看三维外观</a>
+          <a class="text-link" href="#overview/model">返回三维展台</a>
         </div>
       </div>
     </section>
-  </section>
 
-  <section id="model" hidden aria-labelledby="model-title">
-    <header class="view-heading editorial-head">
-      <h1 class="heading" id="model-title" tabindex="-1">三维外观</h1>
-      <p class="heading-copy">拖动旋转，滚轮或双指缩放。可以看正面、侧面及背面，拆开看前壳、墨水屏、后盖与底座，再切换屏幕里的五个页面。</p>
-    </header>
-    <div class="model-layout">
-      <section class="model-card" aria-label="可操作的伴班模型">
-        <div id="model-viewport" class="model-viewport" data-state="idle">
-          <img src="/banban-desk-demo/media/98419af5652e729b.png" alt="伴班三维前侧视角预览">
-          <p id="model-message" role="status"></p>
-        </div>
-        <fieldset class="model-actions" id="model-actions" disabled>
-          <legend class="sr-only">三维模型控制</legend>
-          <div class="model-buttons" aria-label="视角与缩放">
-            <button type="button" class="btn" data-camera="quarter" aria-pressed="true">前侧</button>
-            <button type="button" class="btn" data-camera="front" aria-pressed="false">正面</button>
-            <button type="button" class="btn" data-camera="side" aria-pressed="false">右侧</button>
-            <button type="button" class="btn" data-camera="rear" aria-pressed="false">背面</button>
-            <button type="button" class="btn" data-zoom=".88" aria-label="放大模型">+</button>
-            <button type="button" class="btn" data-zoom="1.14" aria-label="缩小模型">−</button>
-          </div>
-          <div class="model-inputs">
-            <div class="explode-control"><label for="model-separation">结构分解</label><input type="range" min="0" max="100" value="0" id="model-separation"><output id="separation-value" for="model-separation">组装</output></div>
-            <label class="screen-control" for="model-screen">屏幕样例
-              <select id="model-screen"><option value="home">首页</option><option value="almanac">黄历</option><option value="incense">上香</option><option value="weather">天气</option><option value="settings">设置</option></select>
-            </label>
-          </div>
-        </fieldset>
-      </section>
-      <aside class="model-notes">
-        <figure><img src="/banban-desk-demo/media/953d185bf23c7c5e.jpg" alt="伴班实拍，深色外壳纹理和浅灰墨水屏"><figcaption>伴班实拍 · 颜色与材质参照</figcaption></figure>
-        <h2>材质与结构</h2>
-        <p>参照实拍呈现黑色哑光机身、细颗粒打印纹理和灰白墨水屏。切到右侧视角可看底座上的猫爪，转向背面可看后盖和开口。分解距离用于讲解部件关系。</p>
-        <a class="btn" href="#demo/home">操作屏幕原型</a>
-      </aside>
-    </div>
+    <section class="product-section faq-section" id="questions" aria-labelledby="faq-title">
+      <div><p class="chapter-category">体验前</p><h2 class="chapter-title" id="faq-title" tabindex="-1">常见问题</h2></div>
+      <div class="question-list">
+        <details><summary>没有设备，能在线体验吗？</summary><p>可以。网页模拟器可以点击屏幕，也可以用屏幕下方的按钮模拟旋转、按压和双击返回。首页的三维展台可以换视角、放大和分解结构。</p></details>
+        <details><summary>黄历和工作消息是实时数据吗？</summary><p>网页演示使用内置日期、天气和消息样例。项目进度页记录实际同步与室外天气服务的接入状态。</p></details>
+        <details><summary>墨团可以做些什么？</summary><p>从设备首页进入小窝，可以喂零食、摸头、陪玩和做每日任务。一些互动会积累亲密度，成长手账用来记录留下的日常。</p></details>
+      </div>
+    </section>
+
   </section>
 
   <section id="demo" hidden aria-labelledby="demo-title">
@@ -313,7 +371,12 @@ function startOriginal() {
 }
 
 function renderView() {
-  const [view, rawChapter] = location.hash.slice(1).split('/');
+  let [view, rawChapter] = location.hash.slice(1).split('/');
+  if (view === 'model') {
+    view = 'overview';
+    rawChapter = 'model';
+    history.replaceState(null, '', '#overview/model');
+  }
   if (view === 'overview' && rawChapter === 'features') {
     location.replace('#demo/home');
     return;
@@ -326,7 +389,7 @@ function renderView() {
     location.replace(rawChapter === 'motuan' ? '/banban-desk-demo/vi/#motuan' : '/banban-desk-demo/vi/');
     return;
   }
-  const nextView = ['demo','status','model'].includes(view) ? view : 'overview';
+  const nextView = ['demo','status'].includes(view) ? view : 'overview';
   const chapter = Object.hasOwn(chapters, rawChapter) ? rawChapter : Object.hasOwn(legacy,rawChapter) ? legacy[rawChapter] : 'home';
   for (const section of document.querySelectorAll('main > section')) section.hidden = section.id !== nextView;
   for (const link of document.querySelectorAll('[data-view]')) {
@@ -342,7 +405,7 @@ function renderView() {
     }
     if (!iframe.hasAttribute('src')) startOriginal();
   }
-  const homeSection = nextView === 'overview' && ['concept','companionship','pet-story','progress'].includes(rawChapter)
+  const homeSection = nextView === 'overview' && ['model','almanac','solar-terms','concept','companionship','pet-story','personas','progress'].includes(rawChapter)
     ? document.getElementById(rawChapter) : null;
   for (const link of document.querySelectorAll('.overview-nav a')) {
     if (homeSection && link.hash === location.hash) link.setAttribute('aria-current','location');
@@ -358,7 +421,6 @@ function renderView() {
     if (activeView && activeView !== nextView) document.querySelector('#' + nextView + ' h1').focus({preventScroll:true});
   }
   activeView = nextView;
-  if (nextView === 'model') window.dispatchEvent(new Event('banban:show-model'));
 }
 
 function syncProjection() {
@@ -418,20 +480,43 @@ document.addEventListener('click', event => {
   if (location.hash === '#overview' && event.target.closest('a[href="#overview"]')) window.scrollTo(0,0);
 });
 
-let modelScript;
-window.addEventListener('banban:show-model', () => {
-  if (modelScript) return;
-  const message = document.getElementById('model-message');
-  message.textContent = '';
-  modelScript = document.createElement('script');
-  modelScript.src = '/banban-desk-demo/media/model.js?v=2';
+const modelViewport = document.getElementById('model-viewport');
+const modelStart = document.getElementById('model-start');
+const modelMessage = document.getElementById('model-message');
+let requestedModel = false;
+
+function startHomepageModel() {
+  if (requestedModel) return;
+  requestedModel = true;
+  modelStart.hidden = true;
+  modelViewport.dataset.state = 'loading';
+  modelMessage.hidden = false;
+  modelMessage.textContent = '正在载入 Rhino 模型…';
+  const modelScript = document.createElement('script');
+  modelScript.src = '/banban-desk-demo/media/model.js?v=homepage-3d';
   modelScript.addEventListener('error', () => {
     modelScript.remove();
-    modelScript = undefined;
-    message.textContent = '三维模型暂时无法加载，可先查看外观预览。';
-  });
+    requestedModel = false;
+    modelViewport.dataset.state = 'fallback';
+    modelMessage.textContent = '三维暂未加载，可继续看样机预览。';
+    modelStart.textContent = '重试加载';
+    modelStart.hidden = false;
+  }, {once:true});
   document.body.append(modelScript);
-});
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  modelStart.addEventListener('click', startHomepageModel);
+  if ('IntersectionObserver' in window && !navigator.connection?.saveData) {
+    const modelObserver = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      modelObserver.disconnect();
+      startHomepageModel();
+    }, {threshold: .14});
+    modelObserver.observe(modelViewport);
+  }
+}, {once:true});
+
 
 renderView();
 </script>

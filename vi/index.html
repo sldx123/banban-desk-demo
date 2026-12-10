@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="伴班桌面墨水屏的外观与标志">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="stylesheet" href="/banban-desk-demo/media/site-brand.css?v=product">
+<link rel="stylesheet" href="/banban-desk-demo/media/site-brand.css?v=edition">
 </head>
 <body>
 <header class="site-top">
@@ -25,7 +25,6 @@
     <nav class="site-nav" aria-label="项目介绍导航">
       <a href="/banban-desk-demo/" data-view="overview">首页</a>
       <a href="/banban-desk-demo/vi/" data-view="identity" aria-current="page">视觉识别</a>
-      <a href="/banban-desk-demo/#model" data-view="model">三维外观</a>
       <a href="/banban-desk-demo/#demo/home" data-view="demo">交互演示</a>
       <a href="/banban-desk-demo/#status" data-view="status">项目进度</a>
     </nav>
@@ -36,7 +35,7 @@
   <section id="identity" aria-labelledby="identity-title">
     <header class="view-heading editorial-head vi-header">
       <h1 class="heading" id="identity-title" tabindex="-1">伴班视觉识别</h1>
-      <p class="heading-copy">伴班的猫形标记、墨水屏灰阶与节气插画来自同一套视觉语言。官网以黑、白、灰呈现产品，墨绿用于少量标题和按钮，浅黄和朱砂红用于提示与点缀。</p>
+      <p class="heading-copy">从标志到墨水屏，伴班用清楚的灰阶层次和简洁轮廓把信息留在视线范围内。这里可以看设备设计规范、图标库、四季插画和墨团的十二种姿态。</p>
     </header>
     <div class="vi-lead">
       <div class="mark-samples">
@@ -47,35 +46,70 @@
     </div>
     <section class="vi-block" aria-labelledby="palette-title">
       <h2 id="palette-title">色彩与层次</h2>
-      <div class="palette neutral-palette" aria-label="官网主色">
-        <div><span class="swatch" style="--sample:#19191A"></span><b>墨黑</b><small>#19191A · 标题与文字</small></div>
-        <div><span class="swatch" style="--sample:#F4F4F5"></span><b>浅灰</b><small>#F4F4F5 · 内容底色</small></div>
-        <div><span class="swatch" style="--sample:#FFFFFF"></span><b>白</b><small>#FFFFFF · 页面留白</small></div>
+      <p>黑白对比负责定位，灰阶负责分组。屏幕上的日期、消息、墨团和节气插画先按这套原则组织，再适配墨水屏显示。</p>
+      <h3 class="scale-title">官网灰阶</h3>
+      <div class="palette neutral-palette" aria-label="官网灰阶">
+        <div><span class="swatch" style="--sample:#19191A"></span><b>墨黑</b><small>#19191A · 标题与主文字</small></div>
+        <div><span class="swatch" style="--sample:#F4F4F5"></span><b>浅灰</b><small>#F4F4F5 · 内容区与展台</small></div>
+        <div><span class="swatch" style="--sample:#FFFFFF"></span><b>白</b><small>#FFFFFF · 页面背景与留白</small></div>
       </div>
-      <div class="palette brand-palette" aria-label="官网点缀色">
-        <div><span class="swatch" style="--sample:#36584A"></span><b>墨绿</b><small>#36584A · 标题与按钮</small></div>
-        <div><span class="swatch" style="--sample:#C7AD69"></span><b>浅黄</b><small>#C7AD69 · 按钮与图注</small></div>
-        <div><span class="swatch" style="--sample:#A7352B"></span><b>朱砂红</b><small>#A7352B · 提示与点缀</small></div>
+      <h3 class="scale-title">设备界面灰阶</h3>
+      <p>这组十六进制色值来自设备设计画板，用于区分文字、卡片、分隔线和反白状态。</p>
+      <div class="palette device-palette" aria-label="设备界面灰阶">
+        <div><span class="swatch" style="--sample:#000000"></span><b>纯黑</b><small>#000000 · 主文字、重点区域及选中态</small></div>
+        <div><span class="swatch" style="--sample:#FFFFFF"></span><b>纯白</b><small>#FFFFFF · 画布、卡片与反白文字</small></div>
+        <div><span class="swatch" style="--sample:#F2F2F2"></span><b>浅灰卡片</b><small>#F2F2F2 · 分区及次要面板</small></div>
+        <div><span class="swatch" style="--sample:#EEEEEE"></span><b>标签灰</b><small>#EEEEEE · 图标底与状态标签</small></div>
+        <div><span class="swatch" style="--sample:#DDDDDD"></span><b>边线灰</b><small>#DDDDDD · 分隔线与浅色边框</small></div>
+        <div><span class="swatch" style="--sample:#4A4A4A"></span><b>文字灰</b><small>#4A4A4A · 说明与辅助文字</small></div>
       </div>
-      <p>设备灰阶沿用以下四级色彩。日期、墨团和节气插画都按墨水屏的显示特点设计。</p>
-      <div class="palette">
-        <div><span class="swatch" style="--sample:#141414"></span><strong>墨黑</strong><small>#141414 · 当前项、主操作、正文</small></div>
-        <div><span class="swatch" style="--sample:#565656"></span><strong>中灰</strong><small>#565656 · 次要文字</small></div>
-        <div><span class="swatch" style="--sample:#EDEDED"></span><strong>浅灰</strong><small>#EDEDED · 面板与信息分区</small></div>
-        <div><span class="swatch" style="--sample:#FFFFFF"></span><strong>屏白</strong><small>#FFFFFF · 内容和插画留白</small></div>
+      <div class="interface-samples" aria-label="设备选中和焦点样例">
+        <div><span class="state-chip current">黄历</span><p><b>当前页</b> · 黑底白字</p></div>
+        <div><span class="state-chip focus">今日宜忌</span><p><b>拨轮焦点</b> · 外轮廓描边</p></div>
+        <div><span class="state-chip grouped">工作消息</span><p><b>内容分组</b> · 浅灰衬底</p></div>
       </div>
-      <p>设备用黑底标记当前页，用描边表示拨轮焦点。浅灰区分同类信息，白底给数字、消息和插画留出空间。</p>
     </section>
-    <section class="vi-block vi-type" aria-labelledby="type-title">
-      <div><h2 id="type-title">字体与图标</h2><p>官网采用宋体，配合墨色插画与留白。设备用圆润字形、醒目的日期与温度读数，搭配轮廓图标，方便在桌边快速扫读。</p></div>
-      <div class="type-sample"><span>秋分</span><span>09:41&nbsp;&nbsp; 24.6°C</span><small>节气标题与日常读数的层次</small></div>
-    </section>
-    <section class="vi-block" aria-labelledby="imagery-title">
-      <header><h2 id="imagery-title">节气插画</h2><p>秋分与大雪在同一套灰阶里呈现不同季节，用留白把近处的稻穗、树枝和远处的田野拉开。</p></header>
-      <div class="art-catalog">
-        <figure><img src="/banban-desk-demo/media/58c2549f1ee53298.png" alt="秋分节气插画，田野、稻穗和枫叶" loading="lazy"><figcaption>秋分 · 二十四节气插画</figcaption></figure>
-        <figure><img src="/banban-desk-demo/media/f045ceb0e1e6c2e0.png" alt="大雪节气插画，雪松、远山与屋檐" loading="lazy"><figcaption>大雪 · 二十四节气插画</figcaption></figure>
+    <section class="vi-block" id="ui-spec" aria-labelledby="type-title">
+      <h2 id="type-title">设备界面规范</h2>
+      <p>官网用宋体呈现产品故事。设备画板用阿里妈妈方圆体，让近处的日期、远处扫到的状态和进入详情后的阅读各有清楚的字号。</p>
+      <div class="spec-layout">
+        <div class="device-type">
+          <h3>字体与字号</h3>
+          <table>
+            <thead><tr><th scope="col">用途</th><th scope="col">字号</th><th scope="col">行高</th><th scope="col">字重</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">日历大数字</th><td>72 px</td><td>86 px</td><td>700</td></tr>
+              <tr><th scope="row">详情标题</th><td>34 px</td><td>44 px</td><td>700</td></tr>
+              <tr><th scope="row">详情正文</th><td>21 px</td><td>34 px</td><td>500</td></tr>
+              <tr><th scope="row">区块标题</th><td>20 px</td><td>24 px</td><td>700</td></tr>
+              <tr><th scope="row">导航标签</th><td>18 px</td><td>24 px</td><td>700</td></tr>
+              <tr><th scope="row">状态栏</th><td>16 px</td><td>24 px</td><td>600</td></tr>
+              <tr><th scope="row">列表标题</th><td>15 px</td><td>20 px</td><td>700</td></tr>
+              <tr><th scope="row">辅助说明</th><td>12 px</td><td>17 px</td><td>500 / 600</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="device-layout">
+          <h3>布局与操作</h3>
+          <dl>
+            <div><dt>画布 / 内容宽度</dt><dd>800 × 480 px / 740 px</dd></div>
+            <div><dt>页面边距</dt><dd>左右 30 px，上下 16 px</dd></div>
+            <div><dt>区块 / 列表间距</dt><dd>16 px / 8 px</dd></div>
+            <div><dt>主卡片 / 列表圆角</dt><dd>12 px / 8 px</dd></div>
+            <div><dt>导航边框 / 焦点描边</dt><dd>2 px / 3 px</dd></div>
+          </dl>
+          <p>旋转移动焦点，单击确认，双击返回。黑底白字标出当前页面，选项轮廓标出拨轮正在操作的位置。</p>
+        </div>
       </div>
+    </section>
+    <section class="vi-block" id="icons" aria-labelledby="icon-title">
+      <h2 id="icon-title">设备图标库</h2>
+      <p>图标沿用网页设备原型里的轮廓，下面放大展示。设备规范中，状态图标为 14 px、导航 17 px、环境 24 px。深色区域用反白保持对比，图标与相邻标签一起说明含义。</p>
+<div class="icon-group"><h3>主导航</h3><ul class="icon-library"><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 10.5 9 4l6 6.5M5 9v6h8V9M8 15v-4h2v4"/></svg><span>首页</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="4.5" width="12" height="11" rx="2"/><path d="M6 2.5v4m6-4v4M3 8h12m-9 3h.1m2.9 0h.1m2.9 0h.1"/></svg><span>黄历</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2c.4 3.8 4.8 4.7 4.8 9a4.8 4.8 0 1 1-9.6 0c0-2.5 1.3-4.2 2.3-5.5.2 1 .6 1.6 1.2 2.1C8.7 5.4 8.9 3.6 9 2Z"/></svg><span>上香</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 14h8a2.7 2.7 0 0 0 .2-5.4A4 4 0 0 0 5.7 8 3 3 0 0 0 5 14Z"/></svg><span>天气</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3h4l.6 2.2 2.3.4 1.7 3-1.2 1.8.8 2.2-2 2.3-2.1-.4L9 16l-2.1-1.5-2.1.4-2-2.3.8-2.2-1.2-1.8 1.7-3 2.3-.4L7 3Z"/><circle cx="9" cy="9" r="2"/></svg><span>设置</span></li></ul></div><div class="icon-group"><h3>状态与环境</h3><ul class="icon-library"><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.8"/><circle cx="9" cy="7" r="1.6"/><path d="M5.7 13c.4-1.6 1.5-2.4 3.3-2.4s2.9.8 3.3 2.4"/></svg><span>个人资料</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 6.7a10.2 10.2 0 0 1 13 0M5 9.4a6.1 6.1 0 0 1 8 0m-5.5 2.5a2.2 2.2 0 0 1 3 0M9 14.5h.01"/></svg><span>无线网络</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 6.7a10.2 10.2 0 0 1 13 0M5 9.4a6.1 6.1 0 0 1 8 0M3 2l12 14"/></svg><span>离线</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="5" width="12" height="8" rx="1"/><path d="M16 7v4M4.5 9h6"/></svg><span>电量</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 10.1V4a2 2 0 0 1 4 0v6.1a3.2 3.2 0 1 1-4 0ZM9 7v5"/></svg><span>温度</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.8C7 5.5 3.8 8.2 3.8 11.3a5.2 5.2 0 1 0 10.4 0C14.2 8.2 11 5.5 9 1.8Z"/><path d="M6.1 11.4c0 1.5 1 2.7 2.5 2.9"/></svg><span>湿度</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h9.5a2.2 2.2 0 1 0-2.2-2.2M2 9.4h12a2 2 0 1 1-2 2M2 12.8h5a1.6 1.6 0 1 1-1.6 1.6"/></svg><span>风力</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.3 13c1-5.2 3.5-7.7 8.3-8.25 1.65-.2 2.65-.6 3.2-1.2-.1 5.1-1.65 9.9-6.5 9.9-1.05 0-1.85-.35-2.45-.9M2.1 15.4c2.1-3.1 5.2-5.4 8.55-6.5"/></svg><span>空气与时令</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" stroke="none" d="M9 1.5a6 6 0 0 0-6 6c0 3.8 6 9.5 6 9.5s6-5.7 6-9.5a6 6 0 0 0-6-6Zm0 8.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg><span>位置</span></li></ul></div><div class="icon-group"><h3>消息与陪伴</h3><ul class="icon-library"><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M12.9 14.5A6.7 6.7 0 1 1 15.6 9c0 3.7-3.7 4.2-3.7 1.4V6.8m-.1 1.7c-.1-1.1-1.1-1.8-2.3-1.8-1.7 0-3.1 1.3-3.1 2.9s1 2.6 2.4 2.6 3-1.1 3-3.2"/></svg><span>提到我</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 8.5c0 2.8-2.6 5-6 5H7l-3 2 .7-3.1A4.8 4.8 0 0 1 3 8.5c0-2.8 2.6-5 6-5s6 2.2 6 5Z"/><path d="M6 8.5h6"/></svg><span>私聊</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.3" cy="6.4" r="2.3"/><path d="M2.7 14c0-2.4 2-4 4.6-4s4.6 1.6 4.6 4H2.7Zm9-9.3a2.2 2.2 0 0 1 0 4.4m1.6 1.4a3.5 3.5 0 0 1 2.3 3.5"/></svg><span>群聊</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="4.3" width="13" height="9.4" rx="1.4"/><path d="m3.1 5.4 5.9 4.7 5.9-4.7"/></svg><span>邮件</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><ellipse cx="5" cy="7" rx="1.4" ry="1.8"/><ellipse cx="8" cy="4.7" rx="1.4" ry="1.8"/><ellipse cx="11.4" cy="5" rx="1.4" ry="1.8"/><ellipse cx="14" cy="8" rx="1.3" ry="1.65"/><path d="M5.7 12.7c0-1.7 2.2-3.9 3.6-3.9 1.5 0 3.6 2.2 3.6 3.9 0 1.2-1.3 1.8-2.5 1.2-.7-.3-1.4-.3-2.1 0-1.2.6-2.6 0-2.6-1.2Z"/></svg><span>墨团</span></li></ul></div><div class="icon-group"><h3>操作与反馈</h3><ul class="icon-library"><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg><span>进入详情</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="m4 7 5 5 5-5"/></svg><span>向下展开</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="m3.5 9 3.4 3.5 7.6-7.4"/></svg><span>确认</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg><span>新增</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M9 5.7v3.9m0 2.6h.01"/></svg><span>注意</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.6 7a6 6 0 1 0 .7 3.1M14.8 3.5V7H11"/></svg><span>刷新</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M9 5.5V9l2.5 1.8"/></svg><span>计时</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3h4v4H3zM11 3h4v4h-4zM3 11h4v4H3zM11 11h2v2h2v2m0-4h.01M11 15h.01"/></svg><span>扫码配对</span></li></ul></div><div class="icon-group"><h3>反白示例</h3><ul class="icon-library dark"><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 6.7a10.2 10.2 0 0 1 13 0M5 9.4a6.1 6.1 0 0 1 8 0m-5.5 2.5a2.2 2.2 0 0 1 3 0M9 14.5h.01"/></svg><span>无线网络</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 10.5 9 4l6 6.5M5 9v6h8V9M8 15v-4h2v4"/></svg><span>首页</span></li><li><svg class="device-glyph" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 14h8a2.7 2.7 0 0 0 .2-5.4A4 4 0 0 0 5.7 8 3 3 0 0 0 5 14Z"/></svg><span>天气</span></li></ul></div>
+    </section>
+    <section class="vi-block" id="solar-terms-guide" aria-labelledby="imagery-title">
+      <header><h2 id="imagery-title">二十四节气插画</h2><p>按春、夏、秋、冬分组，从立春看到大寒。全部来自伴班的原始节气绘稿。</p></header>
+      <div class="solar-gallery"><section class="solar-group"><h3>春季</h3><div class="solar-grid"><figure class="solar-card" data-term="01"><img src="/banban-desk-demo/media/solar/term-01.webp" alt="立春节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>立春</figcaption></figure><figure class="solar-card" data-term="02"><img src="/banban-desk-demo/media/solar/term-02.webp" alt="雨水节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>雨水</figcaption></figure><figure class="solar-card" data-term="03"><img src="/banban-desk-demo/media/solar/term-03.webp" alt="惊蛰节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>惊蛰</figcaption></figure><figure class="solar-card" data-term="04"><img src="/banban-desk-demo/media/solar/term-04.webp" alt="春分节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>春分</figcaption></figure><figure class="solar-card" data-term="05"><img src="/banban-desk-demo/media/solar/term-05.webp" alt="清明节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>清明</figcaption></figure><figure class="solar-card" data-term="06"><img src="/banban-desk-demo/media/solar/term-06.webp" alt="谷雨节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>谷雨</figcaption></figure></div></section><section class="solar-group"><h3>夏季</h3><div class="solar-grid"><figure class="solar-card" data-term="07"><img src="/banban-desk-demo/media/solar/term-07.webp" alt="立夏节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>立夏</figcaption></figure><figure class="solar-card" data-term="08"><img src="/banban-desk-demo/media/solar/term-08.webp" alt="小满节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>小满</figcaption></figure><figure class="solar-card" data-term="09"><img src="/banban-desk-demo/media/solar/term-09.webp" alt="芒种节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>芒种</figcaption></figure><figure class="solar-card" data-term="10"><img src="/banban-desk-demo/media/solar/term-10.webp" alt="夏至节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>夏至</figcaption></figure><figure class="solar-card" data-term="11"><img src="/banban-desk-demo/media/solar/term-11.webp" alt="小暑节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>小暑</figcaption></figure><figure class="solar-card" data-term="12"><img src="/banban-desk-demo/media/solar/term-12.webp" alt="大暑节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>大暑</figcaption></figure></div></section><section class="solar-group"><h3>秋季</h3><div class="solar-grid"><figure class="solar-card" data-term="13"><img src="/banban-desk-demo/media/solar/term-13.webp" alt="立秋节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>立秋</figcaption></figure><figure class="solar-card" data-term="14"><img src="/banban-desk-demo/media/solar/term-14.webp" alt="处暑节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>处暑</figcaption></figure><figure class="solar-card" data-term="15"><img src="/banban-desk-demo/media/solar/term-15.webp" alt="白露节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>白露</figcaption></figure><figure class="solar-card" data-term="16"><img src="/banban-desk-demo/media/solar/term-16.webp" alt="秋分节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>秋分</figcaption></figure><figure class="solar-card" data-term="17"><img src="/banban-desk-demo/media/solar/term-17.webp" alt="寒露节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>寒露</figcaption></figure><figure class="solar-card" data-term="18"><img src="/banban-desk-demo/media/solar/term-18.webp" alt="霜降节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>霜降</figcaption></figure></div></section><section class="solar-group"><h3>冬季</h3><div class="solar-grid"><figure class="solar-card" data-term="19"><img src="/banban-desk-demo/media/solar/term-19.webp" alt="立冬节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>立冬</figcaption></figure><figure class="solar-card" data-term="20"><img src="/banban-desk-demo/media/solar/term-20.webp" alt="小雪节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>小雪</figcaption></figure><figure class="solar-card" data-term="21"><img src="/banban-desk-demo/media/solar/term-21.webp" alt="大雪节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>大雪</figcaption></figure><figure class="solar-card" data-term="22"><img src="/banban-desk-demo/media/solar/term-22.webp" alt="冬至节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>冬至</figcaption></figure><figure class="solar-card" data-term="23"><img src="/banban-desk-demo/media/solar/term-23.webp" alt="小寒节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>小寒</figcaption></figure><figure class="solar-card" data-term="24"><img src="/banban-desk-demo/media/solar/term-24.webp" alt="大寒节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>大寒</figcaption></figure></div></section></div>
     </section>
     <section class="vi-block" id="motuan" aria-labelledby="motuan-title">
       <h2 id="motuan-title" tabindex="-1">墨团的十二种姿态</h2>
