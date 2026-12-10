@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Banban Song";
-  src: url("banban-song.woff2?v=studio") format("woff2");
+  src: url("banban-song.woff2?v=studio-2") format("woff2");
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
@@ -19,6 +19,8 @@
   --pale: #fafafa;
   --moss: #36584a;
   --sand: #c7ad69;
+  --sand-tint: #f3eee3;
+  --ochre: #674f27;
   --red: #a7352b;
   --font: "Banban Song", "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif;
   --gutter: clamp(22px, 5vw, 96px);
@@ -81,8 +83,8 @@ html { overflow-x: clip; }
   line-height: 1.4;
 }
 .btn:hover { background: #2525290c; }
-.btn.primary { background: var(--coal); border-color: var(--coal); color: var(--pale); }
-.btn.primary:hover { background: #3e3e42; border-color: #3e3e42; }
+.btn.primary { background: var(--moss); border-color: var(--moss); color: var(--pale); }
+.btn.primary:hover { background: #2b493d; border-color: #2b493d; }
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -118,10 +120,12 @@ html { overflow-x: clip; }
   text-wrap: balance;
 }
 .product-copy h1 span { display: inline-block; white-space: nowrap; }
+.product-copy h1 span + span { color: var(--moss); }
 .product-description { margin: 14px auto 0; max-width: 31em; color: var(--muted); font-size: clamp(16px, 1.25vw, 20px); line-height: 1.8; text-wrap: pretty; }
 .hero-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px 25px; margin-top: 21px; }
 .hero-actions .btn { min-height: 48px; padding-inline: 22px; }
-.hero-actions .text-link { color: var(--moss); }
+.hero-actions .secondary { background: var(--sand-tint); border-color: var(--sand-tint); color: var(--ochre); }
+.hero-actions .secondary:hover { background: #eae1ce; border-color: #eae1ce; }
 .product-stage {
   position: relative;
   isolation: isolate;
@@ -188,7 +192,7 @@ html { overflow-x: clip; }
 }
 .concept { margin-top: clamp(44px, 5.5vw, 90px); }
 .chapter-copy { position: relative; z-index: 1; }
-.chapter-category { margin-bottom: 13px; color: var(--muted); }
+.chapter-category { margin-bottom: 13px; color: var(--moss); }
 .chapter-title { font-size: clamp(38px, 4.85vw, 76px); font-weight: 650; line-height: 1.17; letter-spacing: -.055em; text-wrap: balance; }
 .chapter-copy > p:not(.chapter-category) { max-width: 34em; margin-top: 22px; font-size: clamp(15px, 1.17vw, 19px); line-height: 1.94; color: var(--muted); }
 .chapter-copy > p + p:not(.chapter-category) { margin-top: 12px; }
@@ -213,7 +217,9 @@ html { overflow-x: clip; }
   background: radial-gradient(ellipse at 30% 54%, #3c3c3e 0%, #272729 40%, #202021 78%);
   color: #f8f8f8;
 }
-.incense-scene .chapter-category, .incense-scene .chapter-copy > p:not(.chapter-category) { color: #d7d7d9; }
+.incense-scene .chapter-category { color: #e5d7b6; }
+.incense-scene .chapter-copy > p:not(.chapter-category) { color: #d7d7d9; }
+.pet-scene .chapter-category { color: var(--ochre); }
 .incense-artwork { display: grid; place-items: center; min-height: 185px; }
 .incense-artwork img { width: min(90%, 462px); height: auto; mix-blend-mode: screen; }
 .pet-scene {
