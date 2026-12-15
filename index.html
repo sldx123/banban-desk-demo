@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="伴班是一台桌面墨水屏。首页可旋转查看样机，了解工作扫读、黄历、二十四节气、虚拟上香和墨团陪伴，并在线体验设备。">
 <title>伴班 BANBAN · 陪你上班的桌面墨水屏</title>
-<link rel="stylesheet" href="/banban-desk-demo/media/site-brand.css?v=edition">
+<link rel="stylesheet" href="/banban-desk-demo/media/site-brand.css?v=922">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="伴班 BANBAN">
 <meta property="og:title" content="伴班 BANBAN · 陪你上班的桌面墨水屏">
@@ -25,6 +25,7 @@
       <a href="#overview" data-view="overview" aria-current="page">首页</a>
       <a href="/banban-desk-demo/vi/" data-view="identity">视觉识别</a>
       <a href="#demo/home" data-view="demo">交互演示</a>
+      <a href="#manual" data-view="manual">操作手册</a>
       <a href="#status" data-view="status">项目进度</a>
     </nav>
     <span class="internal">桌面墨水屏</span>
@@ -37,7 +38,7 @@
         <div class="product-copy">
           <p class="product-category"><span class="accent-dot" aria-hidden="true"></span> 桌面墨水屏</p>
           <h1 id="intro-title" tabindex="-1"><span>伴班，</span><span>陪你上班。</span></h1>
-          <p class="product-description">抬眼看看今天，拨一下读消息。等你忙完手头的事，墨团还在桌边。</p>
+          <p class="product-description">抬眼看看时间、天气和黄历。忙了许久，墨团会在桌边提醒你歇一会儿。</p>
           <div class="hero-actions">
             <a class="btn primary" href="#demo/home">在线体验伴班 <span aria-hidden="true">↗</span></a>
             <a class="btn secondary" href="#overview/pet-story">认识墨团 <span aria-hidden="true">↓</span></a>
@@ -71,73 +72,44 @@
         </fieldset>
           <p class="model-use">拖动旋转，用 + / − 缩放。可分解前壳、墨水屏、后盖与底座，也可切换屏幕样例。</p>
         </section>
-        <dl class="product-specs">
-          <div><dt>3.97 英寸</dt><dd>800 × 480 墨水屏</dd></div>
-          <div><dt>实体拨轮</dt><dd>旋转选项、按下确认</dd></div>
-          <div><dt>手机协作</dt><dd>配网与资料录入</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <nav class="overview-nav" aria-label="产品介绍章节">
-      <a href="#overview/almanac">伴班黄历</a>
-      <a href="#overview/solar-terms">二十四节气</a>
-      <a href="#overview/concept">设计理念</a>
-      <a href="#overview/personas">用户画像</a>
-      <a href="#overview/companionship">墨团与上香</a>
-      <a href="#overview/progress">原型与试用</a>
-    </nav>
-
-    <section class="product-section almanac-section" id="almanac" aria-labelledby="almanac-title">
-      <div class="almanac-lead">
-        <div class="chapter-copy">
-          <p class="chapter-category">伴班黄历</p>
-          <h2 class="chapter-title" id="almanac-title" tabindex="-1">抬眼看看，<br>今天怎么过。</h2>
-          <p>早上坐到工位，公历、星期、农历和干支都在一块墨水屏上。拨一下查看今日宜忌，再翻到节气页读时令提醒。</p>
-          <div class="chapter-actions">
-            <a class="btn primary" href="#demo/almanac">打开黄历演示 <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#overview/solar-terms">翻看二十四节气 <span aria-hidden="true">↓</span></a>
-          </div>
         </div>
-        <figure class="almanac-frame">
-          <img src="/banban-desk-demo/media/almanac-screen.png" alt="伴班黄历设备画板，顶部为公历和农历，下方为今日宜忌、个人运势和节气详解" width="800" height="480" loading="lazy">
-          <figcaption>设备界面 · 黄历示例</figcaption>
-        </figure>
-      </div>
-      <dl class="almanac-features">
-        <div><dt>今日宜忌</dt><dd>首页显示宜、忌各有几项和前两条摘要。需要多看时按下拨轮，分别翻开「今日适宜」和「今日避免」，把它当作了解传统习俗的一页日历。</dd></div>
-        <div><dt>个人运势</dt><dd>资料就绪后，可在设备上浏览工作、人际和生活三个方面的内容。网页提供小满等示例资料，也能体验访客未填写资料时的提示。</dd></div>
-        <div><dt>节气详解</dt><dd>从节气卡片进入后可看插画、交节日期、节气特征和时令提醒。下一节气留在页面末尾，方便提前看看天气和生活节奏会怎么变。</dd></div>
-      </dl>
-      <p class="sample-note">黄历演示采用内置日期与内容。宜忌和运势为文化参考。</p>
     </section>
+    <section class="product-section hardware-band" id="hardware" aria-labelledby="hardware-title">
+  <div class="editorial-header"><h2 class="chapter-title" id="hardware-title" tabindex="-1">这台小屏能做什么</h2>
+  <p>墨水屏、拨轮和传感器把日常要看的信息留在桌边。</p></div>
+  <dl class="hardware-grid"><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0m-4 4h.01"/></svg><dt>2.4 GHz Wi-Fi</dt><dd>连网校时、更新天气</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></svg><dt>BLE 5</dt><dd>主板支持低功耗蓝牙</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5V5a2 2 0 0 1 4 0v8.5a5 5 0 1 1-4 0ZM12 9v8"/></svg><dt>温度</dt><dd>SHTC3 读取桌边温度</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 5 7 8 7 13a7 7 0 0 1-14 0c0-5 4-8 7-13Z"/></svg><dt>湿度</dt><dd>SHTC3 读取室内相对湿度</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm4 10L17 9"/></svg><dt>3.97 英寸</dt><dd>反射式电子墨水屏</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm5 0v14m4-14v14m4-14v14"/></svg><dt>800 × 480</dt><dd>四级灰阶显示</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12v7H6zM3 13h3m12 0h3M9 9v7m3-7v7m3-7v7M8 4l4-2 4 2"/></svg><dt>实体拨轮</dt><dd>旋转选项，短按确认，长按返回</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M5 19l14-14m-3 0h3v3"/></svg><dt>六轴感知</dt><dd>QMI8658 感知轻抬与转动</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a8 8 0 1 0 .01 0ZM12 7v5l3 2"/></svg><dt>RTC 时钟</dt><dd>保留设备时间</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zm3 2v5m3-5v5m3-5v5"/></svg><dt>TF 卡</dt><dd>只读浏览文件与文本</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h8a4 4 0 0 1 0 8H8a4 4 0 0 1 0-8Zm1 4h6"/></svg><dt>USB-C</dt><dd>供电与 USB 固件更新</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12v12H6zm3 3h6v6H9ZM9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></svg><dt>ESP32-S3</dt><dd>设备主控</dd></div></dl>
+  <p class="sample-note">BLE 5 为主板能力，V9.22 首次设置使用 Wi-Fi 热点配网。<a class="text-link" href="https://docs.waveshare.com/ESP32-S3-ePaper-3.97">查看微雪主板资料</a></p>
+</section>
 
-    <section class="product-section home-solar" id="solar-terms" aria-labelledby="solar-title">
-      <div class="season-lead">
-        <div><p class="chapter-category">二十四节气</p><h2 class="chapter-title" id="solar-title" tabindex="-1">一年二十四张画。</h2></div>
-        <p>从立春到大寒，伴班用同一套墨色插画记录四季。每张画保留原有的线条与留白，方便在墨水屏上辨认远近层次。</p>
-      </div>
-      <div class="solar-grid solar-preview"><figure class="solar-card" data-term="01"><img src="/banban-desk-demo/media/solar/term-01.webp" alt="立春节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>立春<span>春季</span></figcaption></figure><figure class="solar-card" data-term="10"><img src="/banban-desk-demo/media/solar/term-10.webp" alt="夏至节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>夏至<span>夏季</span></figcaption></figure><figure class="solar-card" data-term="16"><img src="/banban-desk-demo/media/solar/term-16.webp" alt="秋分节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>秋分<span>秋季</span></figcaption></figure><figure class="solar-card" data-term="21"><img src="/banban-desk-demo/media/solar/term-21.webp" alt="大雪节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>大雪<span>冬季</span></figcaption></figure></div>
-      <details class="solar-expand">
-        <summary>展开二十四节气图鉴</summary>
-        <div class="solar-gallery"><section class="solar-group"><h3>春季</h3><div class="solar-grid"><figure class="solar-card" data-term="01"><img src="/banban-desk-demo/media/solar/term-01.webp" alt="立春节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>立春</figcaption></figure><figure class="solar-card" data-term="02"><img src="/banban-desk-demo/media/solar/term-02.webp" alt="雨水节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>雨水</figcaption></figure><figure class="solar-card" data-term="03"><img src="/banban-desk-demo/media/solar/term-03.webp" alt="惊蛰节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>惊蛰</figcaption></figure><figure class="solar-card" data-term="04"><img src="/banban-desk-demo/media/solar/term-04.webp" alt="春分节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>春分</figcaption></figure><figure class="solar-card" data-term="05"><img src="/banban-desk-demo/media/solar/term-05.webp" alt="清明节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>清明</figcaption></figure><figure class="solar-card" data-term="06"><img src="/banban-desk-demo/media/solar/term-06.webp" alt="谷雨节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>谷雨</figcaption></figure></div></section><section class="solar-group"><h3>夏季</h3><div class="solar-grid"><figure class="solar-card" data-term="07"><img src="/banban-desk-demo/media/solar/term-07.webp" alt="立夏节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>立夏</figcaption></figure><figure class="solar-card" data-term="08"><img src="/banban-desk-demo/media/solar/term-08.webp" alt="小满节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>小满</figcaption></figure><figure class="solar-card" data-term="09"><img src="/banban-desk-demo/media/solar/term-09.webp" alt="芒种节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>芒种</figcaption></figure><figure class="solar-card" data-term="10"><img src="/banban-desk-demo/media/solar/term-10.webp" alt="夏至节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>夏至</figcaption></figure><figure class="solar-card" data-term="11"><img src="/banban-desk-demo/media/solar/term-11.webp" alt="小暑节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>小暑</figcaption></figure><figure class="solar-card" data-term="12"><img src="/banban-desk-demo/media/solar/term-12.webp" alt="大暑节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>大暑</figcaption></figure></div></section><section class="solar-group"><h3>秋季</h3><div class="solar-grid"><figure class="solar-card" data-term="13"><img src="/banban-desk-demo/media/solar/term-13.webp" alt="立秋节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>立秋</figcaption></figure><figure class="solar-card" data-term="14"><img src="/banban-desk-demo/media/solar/term-14.webp" alt="处暑节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>处暑</figcaption></figure><figure class="solar-card" data-term="15"><img src="/banban-desk-demo/media/solar/term-15.webp" alt="白露节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>白露</figcaption></figure><figure class="solar-card" data-term="16"><img src="/banban-desk-demo/media/solar/term-16.webp" alt="秋分节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>秋分</figcaption></figure><figure class="solar-card" data-term="17"><img src="/banban-desk-demo/media/solar/term-17.webp" alt="寒露节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>寒露</figcaption></figure><figure class="solar-card" data-term="18"><img src="/banban-desk-demo/media/solar/term-18.webp" alt="霜降节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>霜降</figcaption></figure></div></section><section class="solar-group"><h3>冬季</h3><div class="solar-grid"><figure class="solar-card" data-term="19"><img src="/banban-desk-demo/media/solar/term-19.webp" alt="立冬节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>立冬</figcaption></figure><figure class="solar-card" data-term="20"><img src="/banban-desk-demo/media/solar/term-20.webp" alt="小雪节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>小雪</figcaption></figure><figure class="solar-card" data-term="21"><img src="/banban-desk-demo/media/solar/term-21.webp" alt="大雪节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>大雪</figcaption></figure><figure class="solar-card" data-term="22"><img src="/banban-desk-demo/media/solar/term-22.webp" alt="冬至节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>冬至</figcaption></figure><figure class="solar-card" data-term="23"><img src="/banban-desk-demo/media/solar/term-23.webp" alt="小寒节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>小寒</figcaption></figure><figure class="solar-card" data-term="24"><img src="/banban-desk-demo/media/solar/term-24.webp" alt="大寒节气插画" width="416" height="416" loading="lazy" decoding="async"><figcaption>大寒</figcaption></figure></div></section></div>
-      </details>
-    </section>
-
-    <section class="product-section chapter concept" id="concept" aria-labelledby="design-title">
-      <div class="chapter-copy">
-        <p class="chapter-category">设计理念</p>
-        <h2 class="chapter-title" id="design-title" tabindex="-1">手上正忙，<br>抬眼看一眼。</h2>
-        <p>把伴班放在显示器旁，日期、室内温湿度和工作消息就有了固定的位置。看见一条需要处理的摘要，转动拨轮选中，按一下读详情，双击就能回到刚才的位置。</p>
-        <p>配网、填资料这些需要打字的事交给手机，设备上只做最后一步确认。</p>
-        <a class="text-link" href="#demo/home">试试抬眼扫读 <span aria-hidden="true">↗</span></a>
-        <p class="sample-note">网页演示采用示例消息与天气数据，钉钉同步和室外天气服务正在准备接入。</p>
-      </div>
-      <figure class="chapter-image concept-image">
-        <img class="model-photo" src="/banban-desk-demo/media/model-side.jpg" alt="伴班 Rhino 样机右侧视角，含倾斜屏幕和底座猫爪" width="1022" height="643" loading="lazy">
-        <figcaption>侧面渲染 · 底座与观看角度</figcaption>
-      </figure>
-    </section>
+    <section class="product-section concept-story" id="concept" aria-labelledby="design-title">
+  <div class="editorial-header"><p class="chapter-category">设计理念</p>
+    <h2 class="chapter-title" id="design-title" tabindex="-1">手上正忙，抬眼就好。</h2>
+    <p>开会前看看天气，回到座位看看日期。伸手够得到的拨轮和安静的墨水屏，让查一件小事不必再打开一个应用。忙了许久，墨团也会在屏幕角落提醒你歇一下。</p>
+  </div>
+  <div class="editorial-columns">
+    <article><h3>抬眼就能读</h3><p>日期、天气和桌边温湿度各自有固定位置。黑白灰把重要读数和次要说明分开，坐在工位上也能快速扫一眼。</p></article>
+    <article><h3>伸手就能拨</h3><p>旋转、短按和长按各有一个明确动作。短按进入整块内容，长按回到上一次选中的位置。需要输入的 Wi-Fi 和资料在手机上填。</p></article>
+    <article><h3>忙完可以歇一下</h3><p>墨团的问候会随一天变化。想坐一会儿，翻翻黄历或选一个心愿开始上香，把这几分钟留给自己。</p></article>
+  </div>
+</section><section class="product-section almanac-section" id="almanac" aria-labelledby="almanac-title">
+  <div class="almanac-lead">
+    <div class="chapter-copy"><p class="chapter-category">伴班黄历</p>
+      <h2 class="chapter-title" id="almanac-title" tabindex="-1">抬眼看看，<br>今天怎么过。</h2>
+      <p>早上来到工位，公历、农历和干支都在手边。看看当下的节气和今日宜忌，给新的一天找个开场。</p>
+      <div class="chapter-actions"><a class="btn primary" href="#demo/almanac">打开黄历演示 <span aria-hidden="true">↗</span></a><a class="text-link" href="/banban-desk-demo/vi/#solar-terms-guide">浏览二十四节气 <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="almanac-frame"><figure><img src="/banban-desk-demo/media/v922/calendar-main-profile.png" width="800" height="480" loading="lazy" alt="黄历主屏，展示日期、宜忌、个人运势与节气"><figcaption>黄历主屏 · V9.22 固件画面</figcaption></figure></div>
+  </div>
+  <div class="almanac-stories">
+    <article><figure><img src="/banban-desk-demo/media/v922/audit-5.png" width="800" height="480" loading="lazy" alt="今日宜忌，分为适宜和避免"><figcaption>今日宜忌</figcaption></figure><div><h3>把今天看明白</h3>
+      <p>主页先显示公历、农历与年、月、日干支。打开「今日宜忌」可分别查适宜和避免事项。传统日课补充吉时、冲煞、纳音与彭祖百忌。黄历按北京时间计算，日历规则可在设备离线读取。</p></div></article>
+    <article><figure><img src="/banban-desk-demo/media/v922/directions.png" width="800" height="480" loading="lazy" alt="今日方位展示八个方位与喜神、财神、福神"><figcaption>今日方位</figcaption></figure><div><h3>顺着拨轮读八个方向</h3>
+      <p>进入「今日方位」，拨动查看八方及喜神、财神、福神方位。短按可手动设定面朝方向，设备会据此显示相对方位。节气页面则沿着时令翻阅插画、交节日期与下一节气。</p><p class="chapter-actions"><a class="text-link" href="#demo/directions">体验今日方位 <span aria-hidden="true">↗</span></a></p></div></article>
+    <article><figure><img src="/banban-desk-demo/media/v922/fortune-trend-month.png" width="800" height="480" loading="lazy" alt="个人运势趋势图，支持一个月、三个月和六个月"><figcaption>个人运势趋势</figcaption></figure><div><h3>把自己的节奏放进日历</h3>
+      <p>在设备上保存出生资料后，伴班按北京时间在本机计算四柱，结合当天日柱给出工作、人际和生活提示。可以看当天，也可以翻未来一个月、三个月和六个月的趋势及分段解读，用作日常反思的起点。</p><p class="chapter-actions"><a class="text-link" href="#demo/fortune">查看个人运势样例 <span aria-hidden="true">↗</span></a></p></div></article>
+  </div>
+  <p class="sample-note">宜忌、方位和运势均为民俗参考。网页使用固定样例，实机个人资料保存在设备上。</p>
+</section>
 
     <section class="product-section companionship" id="companionship" aria-labelledby="companion-title">
       <div class="companion-inner">
@@ -158,8 +130,8 @@
           <div class="chapter-copy">
             <p class="chapter-category">桌边伙伴</p>
             <h3 class="chapter-title" id="pet-title" tabindex="-1"><span>墨团在小窝</span><span>等你。</span></h3>
-            <p>它会抬爪打招呼，也会困得打个盹。交完一份稿，来喂它一点零食、摸摸头，或者陪它玩一局找零食。</p>
-            <p>每天打卡、照料和陪玩时，亲密度会一点点增加。给它换个窗景，布置小窝，再到成长手账里看看一起待过的日子。</p>
+            <p>早上它来问好，忙久了它提醒你歇一会儿。开启首页动作互动，轻抬伴班，墨团会换个姿势回应你。</p>
+            <p>回到小窝，喂零食、陪它找纸盒里的鱼干，再给它换一盏床头灯。打卡、照料和陪玩可以解锁新姿态与装饰，成长手账会记下最近的互动。</p>
             <div class="chapter-actions">
               <a class="btn primary" href="#demo/pet">去找墨团 <span aria-hidden="true">↗</span></a>
               <a class="text-link" href="/banban-desk-demo/vi/#motuan">看全部墨团形象</a>
@@ -175,6 +147,23 @@
       </div>
     </section>
 
+<section class="product-section chapter weather-story" id="weather-story" aria-labelledby="weather-title">
+  <div class="chapter-copy"><p class="chapter-category">桌边环境</p>
+    <h2 class="chapter-title" id="weather-title" tabindex="-1">出门前，看一眼。</h2>
+    <p>室内温湿度来自板载传感器，室外天气按选定城市联网获取。天气页能看实况、穿衣提示、日出日落和七日预报。</p>
+    <p>符合条件时，设备会提示雨雪、次日降温或低电量。上香计时期间会暂停主动提示。</p>
+    <div class="chapter-actions"><a class="text-link" href="#demo/weather">试试天气演示 <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="almanac-frame"><figure><img src="/banban-desk-demo/media/v922/forecast-live.png" width="800" height="480" loading="lazy" alt="按日期展示最高温、最低温和天气图标的七日预报"><figcaption>实机七日预报布局 · 示例天气</figcaption></figure></div>
+</section><section class="product-section chapter proof industrial" id="industrial" aria-labelledby="industrial-title">
+  <figure class="chapter-image proof-render"><img class="model-photo" src="/banban-desk-demo/media/model-rear.jpg" width="1022" height="643" loading="lazy" alt="伴班后盖、底座及侧面轮廓的 Rhino 渲染"><figcaption>Rhino 样机渲染 · 后盖与底座</figcaption></figure>
+  <div class="chapter-copy"><p class="chapter-category">工业设计</p>
+    <h2 class="chapter-title" id="industrial-title" tabindex="-1">在显示器旁，<br>刚好放得下。</h2>
+    <p>向后倾斜的墨水屏面向坐在桌前的你。反射式屏幕借着环境光显示字迹，圆角外壳和深色底座收起多余的线条。</p>
+    <p>机身正面的墨团标记、底座侧面的猫爪，都等靠近时才看得清。转到背面看后盖，再拉开结构，看看墨水屏与前壳怎样合在一起。</p>
+    <div class="chapter-actions"><a class="btn primary" href="#overview/model">转一转样机 <span aria-hidden="true">↗</span></a></div>
+  </div>
+</section>
     <section class="product-section persona-section" id="personas" aria-labelledby="personas-title">
       <div class="season-lead">
         <div><p class="chapter-category">用户画像</p><h2 class="chapter-title" id="personas-title" tabindex="-1">谁会把伴班留在桌边。</h2></div>
@@ -202,7 +191,7 @@
     <section class="product-section chapter proof" id="progress" aria-labelledby="progress-title">
       <figure class="chapter-image proof-render">
         <img class="model-photo" src="/banban-desk-demo/media/model-rear.jpg" alt="伴班 Rhino 样机背部视角，含后盖和底座结构" width="1022" height="643" loading="lazy">
-        <figcaption>背面渲染 · 后盖与底座</figcaption>
+        <figcaption>背面渲染 · 伴班原型</figcaption>
       </figure>
       <div class="chapter-copy">
         <p class="chapter-category">原型与试用</p>
@@ -210,7 +199,7 @@
         <p>伴班已经做出了可上屏的样机和能操作的网页原型。接下来会在真实工位里观察，哪些信息会让人反复抬眼，拨轮与墨水屏的响应能否跟上日常节奏。</p>
         <div class="chapter-actions">
           <a class="btn primary" href="#status">查看项目进度 <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#overview/model">返回三维展台</a>
+          <a class="text-link" href="#manual">阅读操作手册</a>
         </div>
       </div>
     </section>
@@ -218,8 +207,8 @@
     <section class="product-section faq-section" id="questions" aria-labelledby="faq-title">
       <div><p class="chapter-category">体验前</p><h2 class="chapter-title" id="faq-title" tabindex="-1">常见问题</h2></div>
       <div class="question-list">
-        <details><summary>没有设备，能在线体验吗？</summary><p>可以。网页模拟器可以点击屏幕，也可以用屏幕下方的按钮模拟旋转、按压和双击返回。首页的三维展台可以换视角、放大和分解结构。</p></details>
-        <details><summary>黄历和工作消息是实时数据吗？</summary><p>网页演示使用内置日期、天气和消息样例。项目进度页记录实际同步与室外天气服务的接入状态。</p></details>
+        <details><summary>没有设备，能在线体验吗？</summary><p>可以。网页模拟器可以点击屏幕，也可以用屏幕下方的按钮模拟旋转、短按确认和长按返回。首页的三维展台可以换视角、放大和分解结构。</p></details>
+        <details><summary>黄历和工作消息是实时数据吗？</summary><p>网页使用固定的日期和天气样例。实机会联网更新室外天气。工作消息需要企业服务授权。</p></details>
         <details><summary>墨团可以做些什么？</summary><p>从设备首页进入小窝，可以喂零食、摸头、陪玩和做每日任务。一些互动会积累亲密度，成长手账用来记录留下的日常。</p></details>
       </div>
     </section>
@@ -235,7 +224,7 @@
       <div class="screen-column">
         <section class="stage" id="stage" aria-label="伴班网页原型">
           <header class="stage-top">
-            <div class="stage-title">伴班模拟器 <span>800 × 480 · 示例数据</span></div>
+            <div class="stage-title">伴班模拟器 <span>V9.22 · 800 × 480 · 示例数据</span></div>
             <div class="stage-buttons">
               <button class="btn" type="button" id="reset">重置原型</button>
               <button class="btn" type="button" id="projection" aria-pressed="false">投屏模式</button>
@@ -243,38 +232,109 @@
           </header>
           <iframe id="device" title="伴班墨水屏交互模拟器" sandbox="allow-scripts allow-forms"></iframe>
         </section>
-        <p class="stage-help">在模拟器内可用键盘 ← / → 选项，Enter 确认，Esc 返回。</p>
+        <p class="stage-help">模拟器支持 ← / → 拨动、Enter 短按或长按、Esc 模拟返回。</p>
       </div>
     </div>
   </section>
 
-  <section id="status" hidden aria-labelledby="status-title">
-    <header class="view-heading status-header">
-      <h1 class="heading" id="status-title" tabindex="-1">项目进度</h1>
-      <p class="heading-copy">当前阶段是原型验证。演示以交互网页、设备构建记录和已有实机调试为依据。</p>
-    </header>
-    <section class="status-band">
-      <h2>设计与工程已具备</h2>
-      <div><p>已有 3.97 英寸设备与外壳、底座样机。设备端和手机侧设计已整理到 MasterGo，网页覆盖首页、消息、黄历、上香、墨团与配置流程。</p>
-      <ul><li>12 月 8 日的展示版记录包含 ESP32-S3 编译和桌面模拟检查。</li><li>固件已有室内温湿度读取、手机侧本地配置，以及电量和 Wi-Fi 状态逻辑。</li></ul></div>
-    </section>
-    <section class="status-band">
-      <h2>正在调试实机</h2>
-      <div><p>屏幕刷新和拨轮响应是本轮体验重点。</p><ul><li>继续验证连续拨动、单击和双击时的响应、焦点对比与残影。</li><li>复测实际电量读数、浅灰显示、开机动画，以及板载音效和电池供电下的关机流程。</li></ul></div>
-    </section>
-    <section class="status-band">
-      <h2>服务与功能待接入</h2>
-      <div><p>钉钉授权与消息同步、室外天气、个性化运势和在线固件更新仍处于演示或待接入阶段。虚拟上香的完整计时流程可在网页操作，实机展示版仍待接入实际计时。</p></div>
-    </section>
-    <div class="preview-grid">
-      <figure><img src="/banban-desk-demo/media/8edbf61c9506091b.png" loading="lazy" width="800" height="480" alt="固件首页预览，日期卡、状态栏和工作消息"><figcaption>固件预览 · 首页和实机状态栏布局</figcaption></figure>
-      <figure><img src="/banban-desk-demo/media/b3a2757165dca92d.png" loading="lazy" width="800" height="480" alt="固件墨团小窝预览，含亲密度与照料入口"><figcaption>固件预览 · 墨团小窝和亲密度</figcaption></figure>
-    </div>
-    <aside class="discussion">
-      <h2>工位试用，下一步会看什么</h2>
-      <p>先验证三件事。哪些信息会被反复抬眼查看，拨轮和局部刷新能不能跟上，加入真实消息后用户是否愿意长期把伴班留在桌边。</p>
-    </aside>
+  <section id="manual" hidden aria-labelledby="manual-title">
+  <header class="view-heading"><h1 class="heading" id="manual-title" tabindex="-1">操作手册</h1><p class="heading-copy">伴班 V9.22 · 从首次设置到每天使用</p></header>
+  <div class="manual-layout">
+  <nav aria-label="手册目录"><a href="#manual/start">开机、配网与个人资料</a><a href="#manual/dial">拨轮与首页</a><a href="#manual/calendar">黄历、方位和节气</a><a href="#manual/incense">祈愿与计时</a><a href="#manual/motuan">照料墨团与首页关怀</a><a href="#manual/weather">天气与主动提醒</a><a href="#manual/settings">显示、供电和存储</a><a href="#manual/faq">常见问题</a></nav><div class="manual-content">
+  <article id="manual-start">
+  <h2 tabindex="-1">开机、配网与个人资料</h2>
+  <div class="manual-detail">
+  <figure><img src="/banban-desk-demo/media/v922/audit-157.png" width="800" height="480" loading="lazy" alt="首次设置连接 Wi-Fi 与二维码画面"><figcaption>V9.22 固件画面 · 示例数据</figcaption></figure><div>
+  <ol>
+  <li>开机动画后，首次设置会显示设备热点。手机先连上屏幕所示热点，再扫设备屏幕的二维码，或打开 192.168.4.1。</li>
+  <li>选择 2.4 GHz 路由器并输入密码。需要个人黄历时，可填公历出生日期、北京时间及出生地。时间不详可以留空。实机使用一份资料，更换使用人后，新资料会覆盖旧资料。</li>
+  <li>根据屏幕提示完成设置。也可长按跳过，随后从「设置 → 网络连接 / 个人信息」补做。</li></ol><a class="text-link" href="#demo/startup">在线演练 <span aria-hidden="true">↗</span></a>
+  </div>
+  </div>
+  </article>
+  <article id="manual-dial">
+  <h2 tabindex="-1">拨轮与首页</h2>
+  <div class="manual-detail">
+  <figure><img src="/banban-desk-demo/media/v922/audit-0.png" width="800" height="480" loading="lazy" alt="设备首页与五个顶部标签"><figcaption>V9.22 固件画面 · 示例数据</figcaption></figure><div>
+  <ol>
+  <li>在顶部旋转，焦点随标签切换，页面下方不显示卡片选框。短按松手后进入内容区，再旋转选整块卡片，短按打开详情。</li>
+  <li>长按约 0.6 秒返回上一级并恢复先前焦点。常规页面持续按 5 秒可进入台卡。首次配置中长按是跳过设置。</li>
+  <li>首页可进入整块工作消息或墨团卡片。工作消息展示接入状态，钉钉和邮箱同步需要企业服务授权。</li></ol><a class="text-link" href="#demo/home">在线演练 <span aria-hidden="true">↗</span></a>
+  </div>
+  </div>
+  </article>
+  <article id="manual-calendar">
+  <h2 tabindex="-1">黄历、方位和节气</h2>
+  <div class="manual-detail">
+  <figure><img src="/banban-desk-demo/media/v922/calendar-main-profile.png" width="800" height="480" loading="lazy" alt="黄历主屏的三个内容入口"><figcaption>V9.22 固件画面 · 示例数据</figcaption></figure><div>
+  <ol>
+  <li>从「黄历 → 今日宜忌」查当天条目，再拨到「传统日课」或「今日方位」。按下可设置自己的朝向，拨到对应方向后短按保存。</li>
+  <li>在「个人运势」查看工作、人际和生活提示，以及未来一个月、三个月和六个月的趋势。打开「节气详解」后旋转拨轮，可翻阅二十四节气。</li></ol><a class="text-link" href="#demo/almanac">在线演练 <span aria-hidden="true">↗</span></a>
+  </div>
+  </div>
+  </article>
+  <article id="manual-incense">
+  <h2 tabindex="-1">祈愿与计时</h2>
+  <div class="manual-detail">
+  <figure><img src="/banban-desk-demo/media/v922/audit-10.png" width="800" height="480" loading="lazy" alt="刻度时长和点香祈愿界面"><figcaption>V9.22 固件画面 · 示例数据</figcaption></figure><div>
+  <ol>
+  <li>打开「上香 → 开始上香」，选择祈愿事项，再选 15、30 或 60 分钟。自定义第四个祈愿可通过设备热点扫码编辑。</li>
+  <li>选「点香祈愿」开始。可以开关背景音乐，或选「提前结束 → 确认结束」。完成和提前结束均会写入上香记录。</li></ol><a class="text-link" href="#demo/incense">在线演练 <span aria-hidden="true">↗</span></a>
+  </div>
+  </div>
+  </article>
+  <article id="manual-motuan">
+  <h2 tabindex="-1">照料墨团与首页关怀</h2>
+  <div class="manual-detail">
+  <figure><img src="/banban-desk-demo/media/v922/audit-48.png" width="800" height="480" loading="lazy" alt="墨团小窝的照料、游乐场、任务和收藏入口"><figcaption>V9.22 固件画面 · 示例数据</figcaption></figure><div>
+  <ol>
+  <li>从首页打开墨团整张卡片，在小窝打卡、喂食或陪玩。任一游戏每天首局计为陪玩，在「每日任务」领取亲密度。追纸团和纸箱捉迷藏分别在 20 点和 28 点解锁。</li>
+  <li>收藏图鉴可查看家具与窗景、20 种姿态和纪念物。选择家具后短按切换布置，长按返回。连续错过三个完整自然日的打卡与互动后，再进小窝会看到回归页。</li>
+  <li>08:00–21:00 在首页连续停留约 45 分钟后，墨团会轻声提醒休息。开启「设置 → 动作传感器 → 首页动作互动」后，可轻抬或转动设备看看它的回应。</li></ol><a class="text-link" href="#demo/pet">在线演练 <span aria-hidden="true">↗</span></a>
+  </div>
+  </div>
+  </article>
+  <article id="manual-weather">
+  <h2 tabindex="-1">天气与主动提醒</h2>
+  <div class="manual-detail">
+  <figure><img src="/banban-desk-demo/media/v922/forecast-live.png" width="800" height="480" loading="lazy" alt="天气七日预报"><figcaption>V9.22 固件画面 · 示例数据</figcaption></figure><div>
+  <ol>
+  <li>进入「天气 → 切换城市」可选设备预设城市，也可连接设备热点并扫码，在手机上按省市选择，设备连回路由器后更新天气。</li>
+  <li>室内温湿度由板载传感器给出。联网后可看室外实况和七日预报。符合条件的雨雪、降温与低电量提示可短按关闭。省电台卡期间暂停联网更新。</li></ol><a class="text-link" href="#demo/weather">在线演练 <span aria-hidden="true">↗</span></a>
+  </div>
+  </div>
+  </article>
+  <article id="manual-settings">
+  <h2 tabindex="-1">显示、供电和存储</h2>
+  <div class="manual-detail">
+  <figure><img src="/banban-desk-demo/media/v922/audit-23.png" width="800" height="480" loading="lazy" alt="设备设置主屏"><figcaption>V9.22 固件画面 · 示例数据</figcaption></figure><div>
+  <ol>
+  <li>「显示与声音」可调整音量、拨轮提示音、字号、手动清屏和台卡等待时间。离开台卡可拨动或短按。开启低功耗后，电池供电且达到闲置时长会进入省电台卡。</li>
+  <li>「TF 卡」支持只读浏览 FAT32 卡和 UTF-8 TXT / MD 文件。USB 接入时电池图标内的闪电表示正在充电，对勾表示充满。V9.22 通过 USB 更新。</li></ol><a class="text-link" href="#demo/settings">在线演练 <span aria-hidden="true">↗</span></a>
+  </div>
+  </div>
+  </article>
+  <article id="manual-faq">
+  <h2 tabindex="-1">常见问题</h2>
+  <div class="manual-detail">
+  <figure><img src="/banban-desk-demo/media/v922/audit-39.png" width="800" height="480" loading="lazy" alt="设备网络连接与扫码换网画面"><figcaption>V9.22 固件画面 · 示例数据</figcaption></figure><div>
+  <ol>
+  <li>扫码无反应时，先在手机 Wi-Fi 设置确认已连伴班热点。系统提示没有互联网时，选择保持连接，然后从系统浏览器打开设备屏幕显示的地址。</li>
+  <li>天气未更新时，先确认设备已连回 2.4 GHz 路由器，再查看选城。屏幕有残影时，从「显示与声音」手动清屏。更换使用人可从「个人信息」扫码进入。</li>
+  <li>恢复出厂设置会清除设备上的配置与资料，需再次确认。网页模拟器里的二维码、配置和数据均为示例。</li></ol><a class="text-link" href="#demo/settings">在线演练 <span aria-hidden="true">↗</span></a>
+  </div>
+  </div>
+  </article>
+  </div>
+  </div>
   </section>
+
+  <section id="status" hidden aria-labelledby="status-title">
+  <header class="view-heading status-header"><h1 class="heading" id="status-title" tabindex="-1">项目进度</h1><p class="heading-copy">伴班样机已烧录 V9.22，网页提供对应的操作演示。</p></header>
+  <section class="status-band"><h2>V9.22 样机</h2><p>已核对烧录写入校验和启动版本。首页增加墨团分时段问候、休息提醒及动作回应。天气、环境读数、黄历、虚拟上香和墨团小窝已包含在固件中。</p></section>
+  <section class="status-band"><h2>实机观察</h2><p>继续观察桌面上灰阶与残影、拨轮连续转动的刷新节奏，以及实际配网和续航。工作消息保留接入状态，企业消息同步需要服务授权。</p></section>
+  <div class="preview-grid"><figure><img src="/banban-desk-demo/media/v922/care-break22.png" width="800" height="480" loading="lazy" alt="墨团在首页提示休息"><figcaption>墨团首页关怀 · 固件预览</figcaption></figure><figure><img src="/banban-desk-demo/media/v922/audit-48.png" width="800" height="480" loading="lazy" alt="V9.22 墨团小窝与亲密度界面"><figcaption>墨团小窝 · 固件预览</figcaption></figure></div>
+</section>
 </main>
 <footer><div class="wrap">伴班 BANBAN · 桌面墨水屏</div></footer>
 
@@ -284,63 +344,121 @@ const stage = document.getElementById('stage');
 const guide = document.getElementById('guide');
 const projection = document.getElementById('projection');
 const chapters = {
-  home: {
-    name:'首页',
-    intro:'先看日期、环境与消息，再从首页右侧进入墨团的小窝。',
-    steps:[
-      '用「上一项 / 下一项」观察拨轮焦点，按下拨轮进入当前选项。',
-      '打开「首页方案待确认」或「设计评审资料已更新」，看看群消息和邮件在设备上的详情。',
-      '进墨团小窝，选「陪伴照料」喂食，再到「每日任务」领取奖励。'
+  "home": {
+    "name": "首页与墨团",
+    "intro": "先看日期和环境，再进整块工作消息或墨团。",
+    "steps": [
+      "在顶栏用「上一项」或「下一项」切换标签。",
+      "短按进入内容区，拨到工作消息或墨团整卡，再短按打开。",
+      "从「演示场景」试试休息提醒、轻抬互动和三日未互动后回归。"
     ],
-    point:'首页只放扫读线索，消息和照料进入各自的详情。任务奖励领取后会写入亲密度。',
-    actions:[['homeNormal','恢复首页示例'],['pet','进入墨团小窝']]
+    "point": "长按约 0.6 秒恢复上一层焦点。工作消息页展示当前服务接入状态。",
+    "actions": [
+      [
+        "home",
+        "回到首页"
+      ],
+      [
+        "pet",
+        "进入墨团小窝"
+      ],
+      [
+        "care",
+        "体验休息提醒"
+      ]
+    ]
   },
-  almanac: {
-    name:'黄历',
-    intro:'从公历和农历进入宜忌、个人运势与节气详解。',
-    steps:[
-      '打开「今日宜忌」，对比今日适宜与今日避免。',
-      '「双击返回」后，打开「个人运势」，查看工作、人际和生活的样例。',
-      '打开「节气详解」，看秋分插画、交节日期与下一节气。'
+  "almanac": {
+    "name": "黄历",
+    "intro": "看当天的宜忌、时令和个人民俗参考。",
+    "steps": [
+      "打开「今日宜忌」，再拨到「传统日课」或「今日方位」。",
+      "打开「个人运势」，切换一个月、三个月或六个月趋势。",
+      "进入「节气详解」，转动拨轮翻阅 24 幅插画。"
     ],
-    point:'日期是阅读起点，宜忌和插画补充当天的时间脉络。个人运势为演示样例。',
-    actions:[['almanac','回到黄历']]
+    "point": "日期和出生资料均为网页固定样例。",
+    "actions": [
+      [
+        "almanac",
+        "回到黄历"
+      ],
+      [
+        "fortune",
+        "个人运势"
+      ],
+      [
+        "directions",
+        "今日方位"
+      ]
+    ]
   },
-  incense: {
-    name:'上香',
-    intro:'先选愿望，再选时间。计时和历史各有自己的页面。',
-    steps:[
-      '点「开始上香」，选祈愿，再点「下一步：选择时长」。',
-      '选一个时长后点「点香祈愿」。可演示提前结束确认，或在屏幕下方「模拟上香完成」。',
-      '回上香首页，进「上香记录」，用底部按钮翻页。'
+  "incense": {
+    "name": "上香",
+    "intro": "选一个祈愿，再选时长。",
+    "steps": [
+      "选「开始上香」，挑选事项，确认进入时长。",
+      "选择 15、30 或 60 分钟，再点香。",
+      "在计时页提前结束，或用「模拟计时完成」，回主屏查看记录。"
     ],
-    point:'愿望与时长分两步完成，黑底独立计时页用于专注查看。记录页目前使用示例数据。',
-    actions:[['incense','回到上香']]
+    "point": "网页递减计时并保留本次演示记录，背景音乐按钮展示开关状态。",
+    "actions": [
+      [
+        "incense",
+        "回到上香"
+      ]
+    ]
   },
-  weather: {
-    name:'天气',
-    intro:'天气首页先给出室外实况、穿衣和带伞提示，再进入详情。',
-    steps:[
-      '对照室外温度、穿衣提醒和降雨提示。',
-      '分别打开「今日实况」与「多日预报」，后者展示未来 7 天。',
-      '点顶部城市进入切换页。也可以展示离线缓存状态。'
+  "weather": {
+    "name": "天气",
+    "intro": "室外天气、室内读数和主动提醒。",
+    "steps": [
+      "点城市进入常州、上海、杭州、南京列表。",
+      "打开「今日实况」或「多日预报」。",
+      "用演示场景查看离线预报和主动提醒。"
     ],
-    point:'室内温湿度放在首页扫读，室外实况和未来预报分别查看。网页天气为样例。',
-    actions:[['weatherOnline','恢复天气样例'],['weatherOffline','查看离线天气']]
+    "point": "设备联网更新室外天气。网页展示固定数据。",
+    "actions": [
+      [
+        "weather",
+        "回到天气"
+      ],
+      [
+        "offline",
+        "查看离线天气"
+      ],
+      [
+        "notice",
+        "演示主动提醒"
+      ]
+    ]
   },
-  settings: {
-    name:'设置',
-    intro:'左边管账号，右边管设备。手机侧填写内容，设备侧确认。',
-    steps:[
-      '在「账号」看个人信息与钉钉入口。',
-      '在「设备」依次打开「网络连接」「显示与声音」「版本与更新」。',
-      '点「从启动体验」。打开「开始配置」后，可从屏幕下方模拟配网、资料填写和授权。'
+  "settings": {
+    "name": "设置",
+    "intro": "在设备上选入口，需要输入时交给手机。",
+    "steps": [
+      "查看网络连接、个人信息和版本。",
+      "打开「显示与声音」调整音量、字号与台卡。",
+      "体验动作传感器、TF 卡或首次设置。"
     ],
-    point:'拨轮负责选择和确认。用示例二维码和虚拟账号走过手机与设备的交接。',
-    actions:[['settings','查看设备设置'],['startup','从启动体验']]
+    "point": "首次设置、扫码和 TF 卡在网页内使用示例。",
+    "actions": [
+      [
+        "settings",
+        "查看设备设置"
+      ],
+      [
+        "startup",
+        "首次设置"
+      ],
+      [
+        "tf",
+        "浏览 TF 卡"
+      ]
+    ]
   }
 };
 const defaultTargets={home:'home',almanac:'almanac',incense:'incense',weather:'weather',settings:'settings'};
+const demoShortcut = {pet:['home','pet'],fortune:['almanac','fortune'],directions:['almanac','directions'],startup:['settings','startup']};
 const legacy={work:'home',daily:'almanac',pet:'home',setup:'settings'};
 let activeView;
 let selectedChapter;
@@ -367,7 +485,7 @@ function showGuide(chapter) {
 
 function startOriginal() {
   ready = false;
-  iframe.src = '/banban-desk-demo/media/device.html?v=2';
+  iframe.src = '/banban-desk-demo/media/device.html?v=922';
 }
 
 function renderView() {
@@ -389,8 +507,9 @@ function renderView() {
     location.replace(rawChapter === 'motuan' ? '/banban-desk-demo/vi/#motuan' : '/banban-desk-demo/vi/');
     return;
   }
-  const nextView = ['demo','status'].includes(view) ? view : 'overview';
-  const chapter = Object.hasOwn(chapters, rawChapter) ? rawChapter : Object.hasOwn(legacy,rawChapter) ? legacy[rawChapter] : 'home';
+  const nextView = ['demo','manual','status'].includes(view) ? view : 'overview';
+  const shortcut = demoShortcut[rawChapter];
+  const chapter = shortcut ? shortcut[0] : Object.hasOwn(chapters, rawChapter) ? rawChapter : Object.hasOwn(legacy,rawChapter) ? legacy[rawChapter] : 'home';
   for (const section of document.querySelectorAll('main > section')) section.hidden = section.id !== nextView;
   for (const link of document.querySelectorAll('[data-view]')) {
     if (link.dataset.view === nextView) link.setAttribute('aria-current', 'page');
@@ -399,20 +518,25 @@ function renderView() {
   if (nextView === 'demo') {
     const isNewChapter = selectedChapter !== chapter;
     selectedChapter = chapter;
-    if (isNewChapter || activeView !== nextView || rawChapter === 'pet') {
+    if (isNewChapter || activeView !== nextView || shortcut) {
       showGuide(chapter);
-      sendTarget(rawChapter === 'pet' ? 'pet' : defaultTargets[chapter]);
+      sendTarget(shortcut ? shortcut[1] : defaultTargets[chapter]);
     }
     if (!iframe.hasAttribute('src')) startOriginal();
   }
-  const homeSection = nextView === 'overview' && ['model','almanac','solar-terms','concept','companionship','pet-story','personas','progress'].includes(rawChapter)
+  const homeSection = nextView === 'overview' && ['model','hardware','almanac','concept','companionship','pet-story','weather-story','industrial','personas','progress'].includes(rawChapter)
     ? document.getElementById(rawChapter) : null;
-  for (const link of document.querySelectorAll('.overview-nav a')) {
-    if (homeSection && link.hash === location.hash) link.setAttribute('aria-current','location');
+  if (nextView === 'overview' && rawChapter === 'solar-terms') {
+    location.replace('/banban-desk-demo/vi/#solar-terms-guide');
+    return;
+  }
+  const manualSection = nextView === 'manual' ? document.getElementById('manual-' + rawChapter) : null;
+  for (const link of document.querySelectorAll('.manual-layout nav a')) {
+    if (manualSection && link.hash === location.hash) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
   }
   if (stage.classList.contains('projection') && activeView !== nextView) toggleProjection(false);
-  const subsection = homeSection;
+  const subsection = manualSection ?? homeSection;
   if (subsection) {
     subsection.scrollIntoView({block:'start'});
     subsection.querySelector('h2,h3').focus({preventScroll:true});
@@ -500,7 +624,7 @@ async function startHomepageModel() {
   modelViewport.dataset.state = 'loading';
   modelMessage.hidden = false;
   modelMessage.textContent = '正在载入 Rhino 模型…';
-  const modelURL = '/banban-desk-demo/media/model.js?v=edition-retry';
+  const modelURL = '/banban-desk-demo/media/model.js?v=922-retry';
 
   for (let attempt = 0; attempt < 2; attempt++) {
     const controller = new AbortController();
