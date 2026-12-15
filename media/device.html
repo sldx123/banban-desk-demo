@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>伴班 V9.22 模拟器</title>
 <style>
+.screen .device-art{display:block;width:100%;height:100%;border-radius:inherit;pointer-events:none}
+.device-art text{text-rendering:optimizeLegibility}
+.screen-numerals{font-family:"SF Pro Rounded","Arial Rounded MT Bold","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+
 *{box-sizing:border-box}html,body{margin:0;background:#eee;color:#222;font:14px/1.5 system-ui,sans-serif}body{padding:clamp(8px,2vw,16px)}[hidden]{display:none!important}
 .screen{position:relative;aspect-ratio:5/3;width:100%;max-width:var(--screen-max,800px);margin:auto;background:#fff;border-radius:8px;box-shadow:0 0 0 5px #222;container-type:inline-size}
-.screen img{display:block;width:100%;height:100%;border-radius:inherit}
-.hit,.readout{position:absolute;margin:0;border:0;padding:0;background:transparent;color:transparent}
+
+.hit{position:absolute;margin:0;border:0;padding:0;background:transparent;color:transparent}
 .hit{border-radius:max(3px,1.5cqw);cursor:pointer}
 .hit:focus-visible,.hit[data-focused]{outline:max(1.5px,.375cqw) solid #111;outline-offset:0}
 .hit.dark[data-focused],.hit.dark:focus-visible{outline-color:#fff}
 .hit[aria-current="page"]:focus-visible{outline-color:#fff;outline-offset:-4px}
-.hit[aria-pressed="true"]:not(.tab){box-shadow:inset 0 0 0 max(1.5px,.375cqw) #111,inset 0 0 0 max(3px,.65cqw) white}
-.readout{display:grid;place-items:center;text-align:center;color:#111;background:white;pointer-events:none;font-weight:650;font-size:2.1cqw;border-radius:.45cqw;line-height:1.08}
-.readout.dark{background:#000;color:#fff}
-.readout.large{font-size:5.4cqw;font-variant-numeric:tabular-nums}
+.hit[data-focused][aria-pressed="true"]{outline-color:#111;outline-offset:2px}
 .remote{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:18px auto 10px}
 .remote button,.actions button,select{border:1px solid #b4b8b3;border-radius:10px;padding:9px 12px;background:#fcfcfc;color:#222;font:inherit;font-weight:600;cursor:pointer;min-height:40px}
 .remote .dial{position:relative;isolation:isolate;overflow:hidden;padding:12px 22px;background:#2c4b40;color:white;border-color:#2c4b40;touch-action:none;user-select:none}
@@ -55,9 +56,9 @@ button:focus-visible,select:focus-visible{outline:2px solid #28483b;outline-offs
   <span id="extra"></span>
 </div>
 <p class="feedback" id="feedback" role="status"></p>
-<script id="firmware" type="application/json">{"layouts":{"0":{"initial":4,"items":[[181,66,135,50,2],[332,66,136,50,9],[484,66,135,50,19],[635,66,135,50,23],[30,268,560,196,1],[606,268,164,196,48]]},"2":{"initial":4,"items":[[30,66,135,50,0],[332,66,136,50,9],[484,66,135,50,19],[635,66,135,50,23],[30,244,236,220,5],[282,244,236,220,3],[534,244,236,220,72]]},"3":{"initial":0,"items":[[50,400,234,44,157],[320,418,450,46,8]]},"5":{"initial":0,"items":[[197,78,150,46,1052],[364,78,150,46,1054]]},"7":{"initial":0,"items":[[30,78,150,46,1051],[364,78,150,46,1054]]},"8":{"initial":0,"items":[[30,122,234,46,1047],[283,122,234,46,1048],[536,122,234,46,1049]]},"9":{"initial":4,"items":[[30,66,135,50,0],[181,66,135,50,2],[484,66,135,50,19],[635,66,135,50,23],[30,362,362,102,1027],[408,362,362,102,1029]]},"10":{"initial":0,"items":[[50,240,116,104,1017],[176,240,116,104,1018],[302,240,116,104,1019],[50,351,368,36,1042],[50,396,370,48,11],[476,396,274,48,1020]]},"11":{"initial":0,"items":[[50,231,200,64,1021],[260,231,200,64,1022],[50,305,200,64,1023],[260,305,200,64,1024],[50,396,410,48,1028],[516,409,234,39,1039]]},"13":{"initial":0,"items":[[312,345,175,48,1027]]},"14":{"initial":0,"items":[[316,396,168,48,1030]]},"15":{"initial":0,"items":[[316,396,168,48,1030]]},"16":{"initial":0,"items":[[217,396,172,48,1025],[411,396,172,48,1026]]},"17":{"initial":0,"items":[[217,396,172,48,1042],[411,396,172,48,1026]]},"19":{"initial":4,"items":[[30,66,135,50,0],[181,66,135,50,2],[332,66,136,50,9],[635,66,135,50,23],[30,132,148,41,20],[30,370,362,94,22],[408,370,362,94,21]]},"20":{"initial":0,"items":[[350,146,420,62,1013],[350,218,420,62,1014],[350,290,420,62,1015],[350,362,420,62,1016]]},"23":{"initial":4,"items":[[30,66,135,50,0],[181,66,135,50,2],[332,66,136,50,9],[484,66,135,50,19],[48,189,320,62,157],[48,260,320,62,40],[48,397,320,44,47],[429,189,323,44,39],[429,241,323,44,31],[429,293,323,44,45],[429,345,323,44,46],[429,397,323,44,32]]},"31":{"initial":0,"items":[[66,254,52,45,1031],[296,254,52,45,1032],[50,388,314,56,43],[420,130,330,48,44],[420,190,330,48,1033],[420,250,330,48,1034],[436,364,92,65,1035],[539,364,92,65,1036],[643,364,92,65,1037]]},"32":{"initial":0,"items":[[49,348,398,53,1001],[505,370,243,39,41],[505,416,243,39,1003]]},"41":{"initial":0,"items":[[198,339,195,48,1000],[406,339,195,48,1002]]},"42":{"initial":1,"items":[[198,336,195,48,1001],[406,336,195,48,1000]]},"43":{"initial":0,"items":[[50,141,700,68,1038],[50,227,700,68,119]]},"44":{"initial":0,"items":[[52,317,330,62,1040],[418,317,330,62,1041]]},"45":{"initial":0,"items":[[50,393,700,53,1050]]},"47":{"initial":0,"items":[[50,404,700,43,1053]]},"48":{"initial":0,"items":[[460,66,310,89,58],[460,169,310,89,57],[460,272,310,89,59],[460,375,310,89,54],[46,419,382,37,49]]},"52":{"initial":1,"items":[[49,162,210,180,1010],[295,162,210,180,1011],[541,162,210,180,1012]]},"53":{"initial":0,"items":[[406,393,152,49,1045],[573,393,178,49,1046]]},"57":{"initial":0,"items":[[480,146,270,66,1005],[480,234,270,66,1043],[480,322,270,66,1044]]},"58":{"initial":0,"items":[[480,146,270,68,148],[480,234,270,68,150],[480,322,270,68,149]]},"59":{"initial":0,"items":[[378,122,374,60,1006],[378,192,374,60,1007],[378,262,374,60,1008],[378,332,374,60,1009]]},"159":{"initial":0,"items":[[54,349,162,55,1000],[230,349,162,55,1004]]},"160":{"initial":0,"items":[[54,349,162,55,1000]]},"161":{"initial":0,"items":[[54,349,162,55,1000]]},"162":{"initial":0,"items":[[302,363,196,47,1000]]},"163":{"initial":0,"items":[[70,338,165,48,1000]]}},"frames":{"0":"audit-0","1":"audit-1","2":"audit-2","3":"audit-3","5":"audit-5","7":"traditional","8":"audit-8","9":"audit-9","10":"audit-10","11":"audit-11","12":"audit-12","13":"audit-13","14":"audit-14","15":"audit-15","16":"audit-16","17":"audit-17","19":"audit-19","20":"audit-20","21":"forecast-live","22":"weather-live-conditions","23":"audit-23","31":"audit-31","32":"audit-32","39":"audit-39","40":"audit-40","41":"audit-41","43":"audit-43","44":"audit-44","45":"audit-45","46":"audit-46","47":"audit-47","48":"audit-48","49":"audit-49","51":"audit-51","52":"audit-52","53":"audit-53","54":"audit-54","57":"audit-57","58":"audit-58","59":"audit-59","60":"audit-60","61":"audit-61","148":"audit-148","149":"audit-149","150":"audit-150","157":"audit-157","158":"audit-158","159":"audit-159","72":"audit-72","73":"audit-73","74":"audit-74","75":"audit-75","76":"audit-76","77":"audit-77","78":"audit-78","79":"audit-79","80":"audit-80","81":"audit-81","82":"audit-82","83":"audit-83","84":"audit-84","85":"audit-85","86":"audit-86","87":"audit-87","88":"audit-88","89":"audit-89","90":"audit-90","91":"audit-91","92":"audit-92","93":"audit-93","94":"audit-94","95":"audit-95","96":"pose20-0","97":"pose20-1","98":"pose20-2","99":"pose20-3","100":"pose20-4","101":"pose20-5","102":"pose20-6","103":"pose20-7","104":"pose20-8","105":"pose20-9","106":"pose20-10","107":"pose20-11","108":"pose20-12","109":"pose20-13","110":"pose20-14","111":"pose20-15","112":"pose20-16","113":"pose20-17","114":"pose20-18","115":"pose20-19","119":"audit-119","120":"audit-120","121":"audit-121","122":"audit-122","123":"audit-123","124":"audit-124","125":"audit-125","126":"audit-126","127":"audit-127","128":"audit-128","129":"audit-129","130":"audit-130","131":"audit-131","132":"audit-132","133":"audit-133","134":"audit-134","135":"audit-135","136":"audit-136","137":"audit-137","1060":"directions","1061":"facing","1062":"deskcard-readings","1063":"notice-rain","1064":"return21","1065":"pet-chase","1066":"pet-hide","1067":"tf-card-folder","1068":"tf-card-text"},"imageBase":"/banban-desk-demo/media/v922/","labels":{"1000":"返回","1001":"查看版本状态","1002":"确认恢复","1003":"关机","1004":"确认关机","1005":"找零食","1006":"领取打卡奖励","1007":"领取喂食奖励","1008":"领取陪玩奖励","1009":"领取每日任务奖励","1010":"1 号","1011":"2 号","1012":"3 号","1013":"常州","1014":"上海","1015":"杭州","1016":"南京","1017":"15 分钟","1018":"30 分钟","1019":"60 分钟","1020":"点香祈愿","1021":"平安健康","1022":"工作顺利","1023":"学业进步","1024":"心想事成","1025":"继续上香","1026":"确认结束","1027":"开始上香","1028":"选择上香时长","1029":"上香记录","1030":"再次上香","1031":"降低音量","1032":"提高音量","1033":"手动清屏","1034":"台卡模式","1035":"5 分钟","1036":"15 分钟","1037":"30 分钟","1038":"切换拨轮提示音","1039":"选择上香时长","1040":"标准字号","1041":"大字","1042":"背景音乐","1043":"追纸团","1044":"纸箱捉迷藏","1045":"再玩一局","1046":"每日任务","1047":"未来一个月","1048":"未来三个月","1049":"未来六个月","1050":"切换低功耗模式","1051":"今日宜忌","1052":"传统日课","1053":"切换首页动作互动","1054":"今日方位","72":"节气详解","39":"网络连接","157":"个人信息","41":"恢复出厂设置","17":"上香中","16":"提前结束确认","58":"陪伴照料","119":"音效试听"},"pressMs":600,"deskMs":5000}</script>
+<script id="firmware" type="application/json">{"layouts":{"0":{"initial":4,"items":[[181,66,135,50,2],[332,66,136,50,9],[484,66,135,50,19],[635,66,135,50,23],[30,268,560,196,1],[606,268,164,196,48]]},"2":{"initial":4,"items":[[30,66,135,50,0],[332,66,136,50,9],[484,66,135,50,19],[635,66,135,50,23],[30,244,236,220,5],[282,244,236,220,3],[534,244,236,220,72]]},"3":{"initial":0,"items":[[50,400,234,44,157],[320,418,450,46,8]]},"5":{"initial":0,"items":[[197,78,150,46,1052],[364,78,150,46,1054]]},"7":{"initial":0,"items":[[30,78,150,46,1051],[364,78,150,46,1054]]},"8":{"initial":0,"items":[[30,122,234,46,1047],[283,122,234,46,1048],[536,122,234,46,1049]]},"9":{"initial":4,"items":[[30,66,135,50,0],[181,66,135,50,2],[484,66,135,50,19],[635,66,135,50,23],[30,362,362,102,1027],[408,362,362,102,1029]]},"10":{"initial":0,"items":[[50,240,116,104,1017],[176,240,116,104,1018],[302,240,116,104,1019],[50,351,368,36,1042],[50,396,370,48,11],[476,396,274,48,1020]]},"11":{"initial":0,"items":[[50,231,200,64,1021],[260,231,200,64,1022],[50,305,200,64,1023],[260,305,200,64,1024],[50,396,410,48,1028],[516,409,234,39,1039]]},"13":{"initial":0,"items":[[312,345,175,48,1027]]},"14":{"initial":0,"items":[[316,396,168,48,1030]]},"15":{"initial":0,"items":[[316,396,168,48,1030]]},"16":{"initial":0,"items":[[217,396,172,48,1025],[411,396,172,48,1026]]},"17":{"initial":0,"items":[[217,396,172,48,1042],[411,396,172,48,1026]]},"19":{"initial":4,"items":[[30,66,135,50,0],[181,66,135,50,2],[332,66,136,50,9],[635,66,135,50,23],[30,132,148,41,20],[30,370,362,94,22],[408,370,362,94,21]]},"20":{"initial":0,"items":[[350,146,420,62,1013],[350,218,420,62,1014],[350,290,420,62,1015],[350,362,420,62,1016]]},"23":{"initial":4,"items":[[30,66,135,50,0],[181,66,135,50,2],[332,66,136,50,9],[484,66,135,50,19],[48,189,320,62,157],[48,260,320,62,40],[48,397,320,44,47],[429,189,323,44,39],[429,241,323,44,31],[429,293,323,44,45],[429,345,323,44,46],[429,397,323,44,32]]},"31":{"initial":0,"items":[[66,254,52,45,1031],[296,254,52,45,1032],[50,388,314,56,43],[420,130,330,48,44],[420,190,330,48,1033],[420,250,330,48,1034],[436,364,92,65,1035],[539,364,92,65,1036],[643,364,92,65,1037]]},"32":{"initial":0,"items":[[49,348,398,53,1001],[505,370,243,39,41],[505,416,243,39,1003]]},"41":{"initial":0,"items":[[198,339,195,48,1000],[406,339,195,48,1002]]},"42":{"initial":1,"items":[[198,336,195,48,1001],[406,336,195,48,1000]]},"43":{"initial":0,"items":[[50,141,700,68,1038],[50,227,700,68,119]]},"44":{"initial":0,"items":[[52,317,330,62,1040],[418,317,330,62,1041]]},"45":{"initial":0,"items":[[50,393,700,53,1050]]},"47":{"initial":0,"items":[[50,404,700,43,1053]]},"48":{"initial":0,"items":[[460,66,310,89,58],[460,169,310,89,57],[460,272,310,89,59],[460,375,310,89,54],[46,419,382,37,49]]},"52":{"initial":1,"items":[[49,162,210,180,1010],[295,162,210,180,1011],[541,162,210,180,1012]]},"53":{"initial":0,"items":[[406,393,152,49,1045],[573,393,178,49,1046]]},"57":{"initial":0,"items":[[480,146,270,66,1005],[480,234,270,66,1043],[480,322,270,66,1044]]},"58":{"initial":0,"items":[[480,146,270,68,148],[480,234,270,68,150],[480,322,270,68,149]]},"59":{"initial":0,"items":[[378,122,374,60,1006],[378,192,374,60,1007],[378,262,374,60,1008],[378,332,374,60,1009]]},"159":{"initial":0,"items":[[54,349,162,55,1000],[230,349,162,55,1004]]},"160":{"initial":0,"items":[[54,349,162,55,1000]]},"161":{"initial":0,"items":[[54,349,162,55,1000]]},"162":{"initial":0,"items":[[302,363,196,47,1000]]},"163":{"initial":0,"items":[[70,338,165,48,1000]]}},"labels":{"1000":"返回","1001":"查看版本状态","1002":"确认恢复","1003":"关机","1004":"确认关机","1005":"找零食","1006":"领取打卡奖励","1007":"领取喂食奖励","1008":"领取陪玩奖励","1009":"领取每日任务奖励","1010":"1 号","1011":"2 号","1012":"3 号","1013":"常州","1014":"上海","1015":"杭州","1016":"南京","1017":"15 分钟","1018":"30 分钟","1019":"60 分钟","1020":"点香祈愿","1021":"平安健康","1022":"工作顺利","1023":"学业进步","1024":"心想事成","1025":"继续上香","1026":"确认结束","1027":"开始上香","1028":"下一步 · 选择时长","1029":"上香记录","1030":"再次上香","1031":"降低音量","1032":"提高音量","1033":"手动清屏","1034":"台卡模式","1035":"5 分钟","1036":"15 分钟","1037":"30 分钟","1038":"切换拨轮提示音","1039":"开启扫码","1040":"标准字号","1041":"大字","1042":"背景音乐","1043":"追纸团","1044":"纸箱捉迷藏","1045":"再玩一局","1046":"每日任务","1047":"未来一个月","1048":"未来三个月","1049":"未来六个月","1050":"切换低功耗模式","1051":"今日宜忌","1052":"传统日课","1053":"切换首页动作互动","1054":"今日方位","72":"节气详解","39":"网络连接","157":"个人信息","41":"恢复出厂设置","17":"上香中","16":"提前结束确认","58":"陪伴照料","119":"音效试听"},"pressMs":600,"deskMs":5000}</script>
 <script>
-const {layouts, frames, imageBase, labels, pressMs, deskMs} = JSON.parse(document.getElementById('firmware').textContent);
+const {layouts, labels, pressMs, deskMs} = JSON.parse(document.getElementById('firmware').textContent);
 const $ = id => document.getElementById(id);
 const screen = $('screen');
 const dial = $('dial');
@@ -80,7 +81,7 @@ const captions = {
 const seasonNames = '立春 雨水 惊蛰 春分 清明 谷雨 立夏 小满 芒种 夏至 小暑 大暑 立秋 处暑 白露 秋分 寒露 霜降 立冬 小雪 大雪 冬至 小寒 大寒'.split(' ');
 const stack = [];
 const initialState = () => ({
-  homeFrame:'audit-0', offline:false, city:0, wish:0, duration:null, start:0, end:null, pausedAt:0,
+  homeFrame:'audit-0', offline:false, city:0, wish:0, wishPortal:false, duration:null, start:0, end:null, pausedAt:0,
   history:null, music:true, volume:50, large:false, power:false, motion:false, sounds:true,
   desk:false, deskDelay:null, bearing:0, facing:null, trend:0, furnished:{}, affinity:0,
   tasks:[false,false,false,false], claimed:[], profile:true, network:true, tf:false, gameChoice:0
@@ -88,28 +89,557 @@ const initialState = () => ({
 let options=initialState();
 let page=0, focus=null, onTabs=true, chapter='home', request, scenarioName='';
 let holdStart=null, holdCaptured=false, deskTimer;
-const assetCache = new Map();
+const paths = {
+  mapPin:'<path fill="currentColor" stroke="none" d="M9 1.5a6 6 0 0 0-6 6c0 3.8 6 9.5 6 9.5s6-5.7 6-9.5a6 6 0 0 0-6-6Zm0 8.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/>',
+  humidity:'<path d="M9 1.8C7 5.5 3.8 8.2 3.8 11.3a5.2 5.2 0 1 0 10.4 0C14.2 8.2 11 5.5 9 1.8Z"/><path d="M6.1 11.4c0 1.5 1 2.7 2.5 2.9"/>',
+  wind:'<path d="M2 6h9.5a2.2 2.2 0 1 0-2.2-2.2M2 9.4h12a2 2 0 1 1-2 2M2 12.8h5a1.6 1.6 0 1 1-1.6 1.6"/>',
+  airQuality:'<path d="M3.3 13c1-5.2 3.5-7.7 8.3-8.25 1.65-.2 2.65-.6 3.2-1.2-.1 5.1-1.65 9.9-6.5 9.9-1.05 0-1.85-.35-2.45-.9M2.1 15.4c2.1-3.1 5.2-5.4 8.55-6.5"/>',
+  home:'<path d="M3 10.5 9 4l6 6.5M5 9v6h8V9M8 15v-4h2v4"/>',
+  calendar:'<rect x="3" y="4.5" width="12" height="11" rx="2"/><path d="M6 2.5v4m6-4v4M3 8h12m-9 3h.1m2.9 0h.1m2.9 0h.1"/>',
+  flame:'<path d="M9 2c.4 3.8 4.8 4.7 4.8 9a4.8 4.8 0 1 1-9.6 0c0-2.5 1.3-4.2 2.3-5.5.2 1 .6 1.6 1.2 2.1C8.7 5.4 8.9 3.6 9 2Z"/>',
+  cloud:'<path d="M5 14h8a2.7 2.7 0 0 0 .2-5.4A4 4 0 0 0 5.7 8 3 3 0 0 0 5 14Z"/>',
+  settings:'<path d="M7 3h4l.6 2.2 2.3.4 1.7 3-1.2 1.8.8 2.2-2 2.3-2.1-.4L9 16l-2.1-1.5-2.1.4-2-2.3.8-2.2-1.2-1.8 1.7-3 2.3-.4L7 3Z"/><circle cx="9" cy="9" r="2"/>',
+  person:'<circle cx="9" cy="9" r="6.8"/><circle cx="9" cy="7" r="1.6"/><path d="M5.7 13c.4-1.6 1.5-2.4 3.3-2.4s2.9.8 3.3 2.4"/>',
+  wifi:'<path d="M2.5 6.7a10.2 10.2 0 0 1 13 0M5 9.4a6.1 6.1 0 0 1 8 0m-5.5 2.5a2.2 2.2 0 0 1 3 0M9 14.5h.01"/>',
+  offline:'<path d="M2.5 6.7a10.2 10.2 0 0 1 13 0M5 9.4a6.1 6.1 0 0 1 8 0M3 2l12 14"/>',
+  battery:'<rect x="2" y="5" width="12" height="8" rx="1"/><path d="M16 7v4M4.5 9h6"/>',
+  therm:'<path d="M7 10.1V4a2 2 0 0 1 4 0v6.1a3.2 3.2 0 1 1-4 0ZM9 7v5"/>',
+  at:'<path d="M12.9 14.5A6.7 6.7 0 1 1 15.6 9c0 3.7-3.7 4.2-3.7 1.4V6.8m-.1 1.7c-.1-1.1-1.1-1.8-2.3-1.8-1.7 0-3.1 1.3-3.1 2.9s1 2.6 2.4 2.6 3-1.1 3-3.2"/>',
+  private:'<path d="M15 8.5c0 2.8-2.6 5-6 5H7l-3 2 .7-3.1A4.8 4.8 0 0 1 3 8.5c0-2.8 2.6-5 6-5s6 2.2 6 5Z"/><path d="M6 8.5h6"/>',
+  group:'<circle cx="7.3" cy="6.4" r="2.3"/><path d="M2.7 14c0-2.4 2-4 4.6-4s4.6 1.6 4.6 4H2.7Zm9-9.3a2.2 2.2 0 0 1 0 4.4m1.6 1.4a3.5 3.5 0 0 1 2.3 3.5"/>',
+  mail:'<rect x="2.5" y="4.3" width="13" height="9.4" rx="1.4"/><path d="m3.1 5.4 5.9 4.7 5.9-4.7"/>',
+  pet:'<ellipse cx="5" cy="7" rx="1.4" ry="1.8"/><ellipse cx="8" cy="4.7" rx="1.4" ry="1.8"/><ellipse cx="11.4" cy="5" rx="1.4" ry="1.8"/><ellipse cx="14" cy="8" rx="1.3" ry="1.65"/><path d="M5.7 12.7c0-1.7 2.2-3.9 3.6-3.9 1.5 0 3.6 2.2 3.6 3.9 0 1.2-1.3 1.8-2.5 1.2-.7-.3-1.4-.3-2.1 0-1.2.6-2.6 0-2.6-1.2Z"/>',
+  chevron:'<path d="m7 4 5 5-5 5"/>', down:'<path d="m4 7 5 5 5-5"/>',
+  check:'<path d="m3.5 9 3.4 3.5 7.6-7.4"/>', plus:'<path d="M9 3v12M3 9h12"/>',
+  alert:'<circle cx="9" cy="9" r="6.5"/><path d="M9 5.7v3.9m0 2.6h.01"/>',
+  refresh:'<path d="M14.6 7a6 6 0 1 0 .7 3.1M14.8 3.5V7H11"/>',
+  clock:'<circle cx="9" cy="9" r="6.5"/><path d="M9 5.5V9l2.5 1.8"/>',
+  qr:'<path d="M3 3h4v4H3zM11 3h4v4h-4zM3 11h4v4H3zM11 11h2v2h2v2m0-4h.01M11 15h.01"/>'
+};
 
-function asset(name) {
-  if (name.startsWith('data:')) return name;
-  return imageBase + name + '.png';
+const designAssets = {
+  "logo": "/banban-desk-demo/media/10dc859cd30973c8.png",
+  "motuan": "/banban-desk-demo/media/design-display/P01_idle_sit.png",
+  "smile": "/banban-desk-demo/media/design-display/P08_pet_smile.png",
+  "sleep": "/banban-desk-demo/media/design-display/P04_curled_sleep.png",
+  "window": "/banban-desk-demo/media/design-display/scene-window-day.png",
+  "fish": "/banban-desk-demo/media/design-display/game-fish-treat.png",
+  "box": "/banban-desk-demo/media/design-display/game-box-closed.png",
+  "ball": "/banban-desk-demo/media/design-display/game-paper-ball.png",
+  "pose0": "/banban-desk-demo/media/design-display/P01_idle_sit.png",
+  "pose1": "/banban-desk-demo/media/design-display/P02_look_at_clock.png",
+  "pose2": "/banban-desk-demo/media/design-display/P03_doze.png",
+  "pose3": "/banban-desk-demo/media/design-display/P04_curled_sleep.png",
+  "pose4": "/banban-desk-demo/media/design-display/P05_stretch.png",
+  "pose5": "/banban-desk-demo/media/design-display/P06_head_tilt.png",
+  "pose6": "/banban-desk-demo/media/design-display/P07_wave.png",
+  "pose7": "/banban-desk-demo/media/design-display/P08_pet_smile.png",
+  "pose8": "/banban-desk-demo/media/design-display/P09_glance_back.png",
+  "pose9": "/banban-desk-demo/media/design-display/P10_yawn.png",
+  "pose10": "/banban-desk-demo/media/design-display/P11_wait.png",
+  "pose11": "/banban-desk-demo/media/design-display/P12_happy.png",
+  "pose12": "/banban-desk-demo/media/design-display/motuan-pose-eat.png",
+  "pose13": "/banban-desk-demo/media/design-display/motuan-pose-found-treat.png",
+  "pose14": "/banban-desk-demo/media/design-display/motuan-pose-knead.png",
+  "pose15": "/banban-desk-demo/media/design-display/motuan-pose-nuzzle.png",
+  "pose16": "/banban-desk-demo/media/design-display/motuan-pose-pounce.png",
+  "pose17": "/banban-desk-demo/media/design-display/motuan-pose-rest.png",
+  "pose18": "/banban-desk-demo/media/design-display/motuan-pose-stretch.png",
+  "pose19": "/banban-desk-demo/media/design-display/motuan-pose-welcome.png",
+  "term0": "/banban-desk-demo/media/solar/term-01.webp",
+  "term1": "/banban-desk-demo/media/solar/term-02.webp",
+  "term2": "/banban-desk-demo/media/solar/term-03.webp",
+  "term3": "/banban-desk-demo/media/solar/term-04.webp",
+  "term4": "/banban-desk-demo/media/solar/term-05.webp",
+  "term5": "/banban-desk-demo/media/solar/term-06.webp",
+  "term6": "/banban-desk-demo/media/solar/term-07.webp",
+  "term7": "/banban-desk-demo/media/solar/term-08.webp",
+  "term8": "/banban-desk-demo/media/solar/term-09.webp",
+  "term9": "/banban-desk-demo/media/solar/term-10.webp",
+  "term10": "/banban-desk-demo/media/solar/term-11.webp",
+  "term11": "/banban-desk-demo/media/solar/term-12.webp",
+  "term12": "/banban-desk-demo/media/solar/term-13.webp",
+  "term13": "/banban-desk-demo/media/solar/term-14.webp",
+  "term14": "/banban-desk-demo/media/solar/term-15.webp",
+  "term15": "/banban-desk-demo/media/solar/term-16.webp",
+  "term16": "/banban-desk-demo/media/solar/term-17.webp",
+  "term17": "/banban-desk-demo/media/solar/term-18.webp",
+  "term18": "/banban-desk-demo/media/solar/term-19.webp",
+  "term19": "/banban-desk-demo/media/solar/term-20.webp",
+  "term20": "/banban-desk-demo/media/solar/term-21.webp",
+  "term21": "/banban-desk-demo/media/solar/term-22.webp",
+  "term22": "/banban-desk-demo/media/solar/term-23.webp",
+  "term23": "/banban-desk-demo/media/solar/term-24.webp"
+};
+
+const cities = ['常州','上海','杭州','南京'];
+const wishes = ['平安健康','工作顺利','学业进步','心想事成'];
+const minutes = [15,30,60];
+const bearings = ['正北','东北','正东','东南','正南','西南','正西','西北'];
+const ink = '#111', panel = '#eee', paper = '#fff', muted = '#4a4a4a';
+const navIcons = ['home','calendar','flame','cloud','settings'];
+const cssFont = '"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+const safe = value => String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const areaRect = (x,y,w,h,fill=panel,r=12,stroke='none',sw=1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+function textAt(x,y,copy,size=18,{fill=ink,weight=600,align='start',id='',nums=false}={}) {
+  return `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${weight}" text-anchor="${align}" dominant-baseline="central"${id?' id="'+id+'"':''}${nums?' class="screen-numerals"':''}>${safe(copy)}</text>`;
+}
+function textLines(x,y,copy,size=18,{gap=size*1.55,...style}={}) {
+  return copy.map((line,i)=>textAt(x,y+i*gap,line,size,style)).join('');
+}
+function icon(name,x,y,size=18,color=ink) {
+  return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 18 18" color="${color}" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.chevron}</svg>`;
+}
+function designImage(key,x,y,w,h) {
+  return `<image href="${safe(designAssets[key])}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
+}
+function cardButton(bounds,label,{dark=false,outline=true,size=18,iconName=null}={}) {
+  const [x,y,w,h]=bounds;
+  const color=dark?paper:ink;
+  const start=iconName ? x+w/2-30 : x+w/2;
+  return areaRect(x,y,w,h,dark?'#000':paper,11,outline?dark?paper:ink:'none',outline?2:0)
+    +(iconName?icon(iconName,start-13,y+h/2-9,18,color):'')
+    +textAt(start+(iconName?43:0),y+h/2,label,size,{fill:color,weight:700,align:'middle'});
+}
+function listRow(bounds,label,value='',settings={}) {
+  const [x,y,w,h]=bounds;
+  return areaRect(x,y,w,h,paper,9,settings.border?'#ddd':'none')
+    +(settings.iconName?icon(settings.iconName,x+15,y+h/2-10,20):'')
+    +textAt(x+(settings.iconName?46:15),y+h/2,label,settings.size||17,{weight:650})
+    +textAt(x+w-30,y+h/2,value,15,{fill:muted,align:'end',weight:500})
+    +(settings.chevron===false?'':icon('chevron',x+w-23,y+h/2-8,16));
+}
+const settingsRows = [[48,189,320,62,'个人信息'],[48,260,320,62,'钉钉账号'],[48,397,320,44,'动作传感器'],
+  [429,189,323,44,'网络连接'],[429,241,323,44,'显示与声音'],[429,293,323,44,'低功耗模式'],
+  [429,345,323,44,'TF 卡'],[429,397,323,44,'版本与更新']];
+
+function sharedHeader(title='') {
+  const user=options.profile?'小满':'访客';
+  return designImage('logo',30,20,110,27)
+    +(title?areaRect(152,23,1,20,'#d5d5d5',0)+textAt(166,33,title,19,{weight:700}):'')
+    +icon('person',541,23,19)+textAt(566,33,user,16)
+    +areaRect(617,22,1,22,'#d5d5d5',0)+icon('wifi',632,24,16)
+    +icon('battery',661,24,16)+textAt(680,33,options.homeFrame==='charging'?'48% ⚡':'48%',15)
+    +textAt(770,33,'09:12',16,{align:'end',nums:true});
+}
+function standardTabs() {
+  return tabs.map((id,i)=>cardButton([tabLeft[i],66,i===2?136:135,50],captions[id],{dark:page===id,iconName:navIcons[i]})).join('');
 }
 
-function frameName() {
-  if (page === 0) return options.homeFrame;
-  if (page === 2 && options.profile) return 'calendar-main-profile';
-  if (page === 3 && options.profile) return 'fortune-live';
-  if (page === 8) return ['fortune-trend-month','fortune-trend-quarter','fortune-trend-half'][options.trend];
-  if (page === 21 && options.offline) return 'forecast-offline';
-  if (page === 45 && options.power) return 'low-power-configured';
-  if (page === 46 && options.tf) return 'tf-card-folder';
-  if (page === 47 && options.motion) return 'motion-detected';
-  if (page === 150 && options.tasks[1]) return 'eat20';
-  if (page === 148 && options.tasks[0]) return 'welcome20';
-  if (page === 51) return 'prop-' + (4 + options.bearing % 5);
-  if (page === 1060 && options.facing !== null) return 'relative';
-  return frames[page];
+function dateBand(calendar=false) {
+  const height=calendar?96:120;
+  return areaRect(30,132,740,height,'#000')
+    +textAt(50,132+height/2,'11',68,{fill:paper,weight:750,nums:true})
+    +textLines(157,calendar?166:176,['2026年12月 · 星期五',calendar?'北京时间':'农历冬月初三'],18,{fill:paper,gap:28})
+    +areaRect(399,154,1,height-44,'#777',0)
+    +(calendar?textLines(425,164,['农历 冬月初三','丙午年 · 庚子月 · 己未日'],17,{fill:paper,gap:28})
+      :icon('cloud',424,163,20,paper)+textAt(453,172,'室外 '+cities[options.city]+' '+(options.offline?'待联网':'多云 5.6°C'),20,{fill:paper})
+      +icon('therm',424,198,20,paper)+textAt(453,207,'室内 26.4°C · 39% RH',20,{fill:paper}));
 }
+function homeDesign() {
+  const poses = {
+    'care-break22':['motuan','坐了好一会儿','起来歇一歇'],
+    'care-invite22':['motuan','歇一会儿吧','摸摸我吧～'],
+    'motion-home-response':['smile','看到你啦','陪你转个身'],
+    'care-evening22':['sleep','夜深了','早点休息']
+  };
+  const [pose,...copy]=poses[options.homeFrame]||['motuan','早上好呀','今天也陪你'];
+  return dateBand()+areaRect(30,268,560,196)+areaRect(606,268,164,196)
+    +textAt(45,290,'工作消息',21,{weight:700})+icon('chevron',554,282)
+    +areaRect(44,314,532,135,paper,9)
+    +textLines(60,359,['工作消息尚未接入','需要企业授权才可同步工作消息。'],17,{gap:31})
+    +textAt(622,290,'墨团',20,{weight:700})+icon('chevron',739,282)
+    +areaRect(620,312,136,100,paper,9)+designImage(pose,639,319,96,86)
+    +textLines(688,426,copy,14,{gap:19,align:'middle',weight:550});
+}
+function calendarHome() {
+  return dateBand(true)+[
+    [30,'今日宜忌',icon('check',44,259)], [282,'个人运势',icon('person',296,259)], [534,'节气详解',icon('airQuality',548,259)]
+  ].map(([x,label,art])=>areaRect(x,244,236,220)+art+textAt(x+34,268,label,19,{weight:700})+icon('chevron',x+208,260)).join('')
+    +areaRect(42,298,212,68,paper,9)+areaRect(42,376,212,76,paper,9)
+    +textLines(55,319,['宜','安床、祭祀、祈福'],16,{gap:25})
+    +textLines(55,398,['忌','安门、栽种、治病'],16,{gap:25})
+    +areaRect(294,298,212,154,paper,9)+textAt(309,327,options.profile?'稳步推进':'填写出生日期',22,{weight:700})
+    +textLines(309,362,['工作 · 先做一件手头的事','人际 · 给沟通留些余地','生活 · 留一点空当'],14,{gap:28,fill:muted})
+    +areaRect(546,298,212,118,paper,9)+textLines(561,321,['当前节气','大雪','12月7日'],17,{gap:30})
+    +designImage('term20',636,307,100,100)+textAt(548,441,'下个节气',15,{fill:muted})
+    +textAt(756,441,'冬至 · 12月22日',15,{align:'end'});
+}
+function calendarDay(extras=false) {
+  return [5,7,1060].map((id,i)=>cardButton([30+167*i,78,150,46],captions[id],{dark:page===id})).join('')
+    +textLines(770,92,['2026-12-11 星期五','农历冬月初三'],15,{gap:22,align:'end'})
+    +areaRect(30,146,740,318)
+    +(extras
+      ?textLines(52,179,['当天日课','冲煞　冲牛、煞西','纳音　天上火','彭祖百忌　己不破券，未不服药','吉时　寅时、卯时、巳时、申时、戌时'],20,{gap:54})
+      :areaRect(42,158,350,294,paper)+areaRect(408,158,350,294,paper)
+      +textAt(58,188,'今日适宜',20,{weight:700})+textAt(425,188,'今日避免',20,{weight:700})
+      +textLines(58,231,['安床　祭祀','祈福　求嗣','冠笄　伐木','架马　动土','开池　开厕','结网　入殓','除服　成服'],18,{gap:30})
+      +textLines(425,231,['安门　栽种','作灶　治病'],18,{gap:30}));
+}
+function fortuneDesign() {
+  return textAt(30,101,'个人运势',32,{weight:750})+textAt(770,101,'2026-12-11',17,{align:'end'})
+    +areaRect(30,145,269,319,'#000')+textAt(50,178,'今日运势',19,{fill:paper})
+    +textAt(50,223,options.profile?'稳步推进':'先填写出生日期',29,{fill:paper,weight:720})
+    +textLines(50,270,['结合当天日柱','民俗参考 · 北京时间'],16,{fill:'#eee',gap:38})
+    +cardButton([50,400,234,44],'编辑出生资料')
+    +['工作','人际','生活'].map((k,i)=>areaRect(320,145+i*92,450,76)
+      +textAt(343,168+i*92,k,18,{weight:700})
+      +textAt(343,198+i*92,['先处理一件手头的事','主动沟通，留意节奏','留一点空当给自己'][i],17,{fill:muted,weight:500})).join('')
+    +cardButton([320,418,450,46],'查看运势趋势');
+}
+function fortuneTrend() {
+  const values=[[291,274,279,266],[300,265,278,259,268,247],[298,275,288,247,260,243,255,231]][options.trend];
+  const points=values.map((v,i)=>[121+i*589/(values.length-1),v]);
+  return textAt(30,96,'从今天起，看看这段时间',24,{weight:700})
+    +['未来一个月','未来三个月','未来六个月'].map((n,i)=>cardButton([30+253*i,122,234,46],n,{dark:options.trend===i})).join('')
+    +areaRect(30,190,740,178)+[226,266,306].map(y=>`<path d="M101 ${y}H735" stroke="#bdbdbd" stroke-dasharray="4 4"/>`).join('')
+    +['适宜行动','稳步推进','适合休整'].map((copy,i)=>textAt(46,226+i*40,copy,12,{fill:muted})).join('')
+    +`<polyline points="${points.join(' ')}" fill="none" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/>`
+    +points.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#111"/>`).join('')
+    +textAt(121,341,'12月11日',15,{fill:muted,align:'middle'})+textAt(710,341,['1月10日','3月10日','6月10日'][options.trend],15,{fill:muted,align:'middle'})
+    +areaRect(30,382,740,82)+textLines(51,410,['当前趋于平稳，适合做计划。','曲线为各段行动倾向的民俗参考。'],16,{gap:27});
+}
+function seasonDesign(index) {
+  return textAt(30,100,'节气详解',32,{weight:750})
+    +textAt(770,105,`${String(index+1).padStart(2,'0')} / 24`,17,{align:'end',nums:true})
+    +areaRect(30,144,430,136,'#000')+textAt(54,181,'二十四节气',18,{fill:paper})
+    +textAt(53,228,seasonNames[index],42,{fill:paper,weight:760})
+    +textAt(433,228,seasonDates[index],21,{fill:paper,align:'end'})
+    +areaRect(30,296,430,98)+textLines(51,329,[seasonNotes[index],'转动拨轮，翻阅其他节气。'],18,{gap:32})
+    +listRow([30,410,430,54],'下个节气',seasonNames[(index+1)%24]+' · '+seasonDates[(index+1)%24],{chevron:false})
+    +areaRect(478,144,292,320,paper,12,'#ddd')+designImage('term'+index,492,157,264,292);
+}
+const seasonDates='2月4日 2月19日 3月5日 3月20日 4月5日 4月20日 5月5日 5月21日 6月5日 6月21日 7月7日 7月23日 8月7日 8月23日 9月7日 9月23日 10月8日 10月23日 11月7日 11月22日 12月7日 12月22日 1月5日 1月20日'.split(' ');
+const seasonNotes=['春意初动，万物向暖。','雨水渐多，草木润泽。','春雷始鸣，蛰虫渐醒。','昼夜均分，春色正浓。','风清气明，宜踏青。','春雨生百谷。','长日渐来，草木繁盛。','麦粒渐盈，尚未成熟。','麦熟稻种，农事正忙。','白昼悠长，夏意正浓。','暑气渐起。','炎热达到盛期。','秋意初起，暑气未尽。','暑气渐消。','清晨渐见白露。','昼夜均分，天渐凉。','露水渐冷，秋色深。','天气转冷，渐见初霜。','冬季开启，万物收藏。','气温下降，渐见初雪。','寒意渐盛，雪候增多。','白昼最短，向春而行。','小寒入冬深处。','一年寒意将尽。'];
+function directionDesign() {
+  const edit=page===1061;
+  const center=[224,297];
+  return [5,7,1060].map((id,i)=>cardButton([30+167*i,78,150,46],captions[id],{dark:id===1060})).join('')
+    +textAt(770,101,'民俗参考 · 北京时间',16,{align:'end'})
+    +areaRect(30,146,740,318)+areaRect(42,158,716,294,paper,10)
+    +`<circle cx="224" cy="297" r="93" fill="none" stroke="#bcbcbc"/><circle cx="224" cy="297" r="58" fill="none" stroke="#bcbcbc"/>`
+    +bearings.map((n,i)=>{
+      const a=i*Math.PI/4-Math.PI/2;
+      const x=center[0]+Math.cos(a)*119;
+      const y=center[1]+Math.sin(a)*119;
+      return (i===options.bearing?areaRect(x-29,y-13,58,26,'#000',8):'')
+        +textAt(x,y,n,15,{align:'middle',fill:i===options.bearing?paper:ink});
+    }).join('')
+    +textAt(224,297,`${options.bearing*45}°`,29,{align:'middle',nums:true})
+    +textLines(451,182,['财神　正北','喜神　东北','福神　正北','煞方　正西'],19,{gap:43})
+    +textAt(436,378,'当前朝向',17)+textAt(728,378,options.facing===null?'未设置':bearings[options.facing],17,{align:'end'})
+    +cardButton([422,401,326,48],edit?'确认朝向':'按下设置方向',{dark:true});
+}
+
+function incenseBowl(x,y,scale=1,lit=false) {
+  return `<g transform="translate(${x} ${y}) scale(${scale})" fill="#fff"><path d="M47 5v73M79 0v78M111 5v73" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${lit?'<circle cx="47" cy="5" r="4"/><circle cx="79" cy="0" r="4"/><circle cx="111" cy="5" r="4"/>':''}<rect x="2" y="78" width="154" height="12" rx="6" fill="#000" stroke="#fff" stroke-width="2"/><path d="M8 91h142v5c0 15-10 24-25 24H33C18 120 8 111 8 96z"/><rect x="48" y="119" width="63" height="6" rx="3"/></g>`;
+}
+function incenseHome() {
+  return areaRect(30,132,740,214,'#000')
+    +textAt(54,166,'可以上香',17,{fill:'#eee'})
+    +textAt(52,223,'心诚则灵',43,{fill:paper,weight:750})
+    +textAt(54,291,'静坐片刻，给自己留一点时间。',18,{fill:'#eee'})
+    +incenseBowl(565,200,.83)
+    +areaRect(30,362,362,102)+areaRect(408,362,362,102)
+    +icon('flame',54,392,28)+textLines(92,394,['开始上香','选择祈愿与时长'],19,{gap:33})+icon('chevron',356,402)
+    +icon('clock',432,392,28)+textLines(471,394,['上香记录','查看已完成的上香'],19,{gap:33})+icon('chevron',733,402);
+}
+function incenseSetup() {
+  const choosingWish=page===11;
+  return cardButton([30,66,362,50],'祈愿事项',{dark:choosingWish,iconName:'flame'})
+    +cardButton([408,66,362,50],'上香时长',{dark:!choosingWish,iconName:'clock'})
+    +(choosingWish
+      ?areaRect(30,132,450,332)+areaRect(496,132,274,332,paper,12,'#ddd')
+        +textAt(50,163,'选择祈愿事项',24,{weight:750})+textAt(50,208,'当前祈愿 · '+wishes[options.wish],18)
+        +wishes.map((w,i)=>cardButton([50+(i%2)*210,231+Math.floor(i/2)*74,200,64],w,{dark:i===options.wish})).join('')
+        +cardButton([50,396,410,48],'下一步 · 选择时长',{dark:true})
+        +textAt(633,167,'扫码编辑祈愿',22,{align:'middle',weight:700})+icon('qr',581,225,104)
+        +textAt(633,367,'用手机编辑第 4 项',16,{align:'middle',fill:muted})
+        +cardButton([516,409,234,39],options.wishPortal?'关闭扫码':'开启扫码',{size:16})
+      :areaRect(30,132,410,332)+areaRect(456,132,314,332,'#000')
+        +textAt(50,164,'选择上香时长',24,{weight:750})+textAt(50,207,'拨动选择，按下确认。',17,{fill:muted})
+        +minutes.map((m,i)=>areaRect(50+i*126,240,116,104,i===options.duration?'#000':paper,11,ink,2)
+          +textAt(108+i*126,276,m,36,{fill:i===options.duration?paper:ink,align:'middle',weight:750,nums:true})
+          +textAt(108+i*126,316,'分钟',15,{fill:i===options.duration?paper:ink,align:'middle'})).join('')
+        +cardButton([50,351,368,36],'背景音乐 '+(options.music?'开启':'关闭'),{outline:false,size:16})
+        +cardButton([50,396,370,48],'修改祈愿事项')
+        +textAt(476,162,'预览',17,{fill:paper})+textAt(750,162,options.duration===null?'未选时长':minutes[options.duration]+' 分钟',18,{fill:paper,align:'end'})
+        +incenseBowl(555,214,.76)+textAt(613,360,wishes[options.wish],19,{align:'middle',fill:paper})
+        +cardButton([476,396,274,48],options.duration===null?'先选时长':'点香祈愿',{dark:options.duration===null}));
+}
+function incenseProgress() {
+  const running=page===17;
+  const confirming=page===16;
+  const title=running?'上香中':confirming?'提前结束上香？':page===14?'上香完成':'已提前结束';
+  const suffix=running?'静守一念，随香安定。':confirming?'确认后，本次会记为提前结束。':page===14?'香尽留愿，随缘而行。':'此念已记，择时再续。';
+  const scrollPattern=`<g fill="none" stroke="#2b2b2b" stroke-width="1.25"><circle cx="400" cy="253" r="171"/><circle cx="400" cy="253" r="161"/><circle cx="400" cy="253" r="146"/><circle cx="400" cy="253" r="132" stroke="#171717"/>
+  <path d="M55 174h59q26 0 26-17q0-11-10-11q-8 0-8 8m-67 29h98q15 0 15-13q0-9-8-9m485 13h65q-27 0-27-17q0-11 10-11q8 0 8 8m41 29h-96q-15 0-15-13q0-9 8-9M55 339h59q26 0 26-17q0-11-10-11q-8 0-8 8m-67 29h98q15 0 15-13q0-9-8-9m485 13h65q-27 0-27-17q0-11 10-11q8 0 8 8m41 29h-96q-15 0-15-13q0-9 8-9"/></g>`;
+  const actions=running
+    ?cardButton([217,396,172,48],'背景音乐 '+(options.music?'开启':'关闭'),{dark:true,size:17})+cardButton([411,396,172,48],'提前结束',{dark:true})
+    :confirming?cardButton([217,396,172,48],'继续上香',{dark:true})+cardButton([411,396,172,48],'确认结束',{dark:true})
+    :cardButton([316,396,168,48],'再次上香');
+  return areaRect(30,66,740,398,'#000')+scrollPattern
+    +textAt(50,104,title,28,{fill:paper,weight:750})+textAt(750,103,(minutes[options.duration]??30)+' 分钟',24,{fill:paper,align:'end'})
+    +incenseBowl(201,177,1,running || confirming)
+    +textAt(520,215,clockText(),68,{fill:paper,align:'middle',weight:750,id:'clock',nums:true})
+    +textAt(520,273,wishes[options.wish],20,{fill:paper,align:'middle'})
+    +textAt(400,366,suffix,18,{fill:paper,align:'middle'})+actions;
+}
+function incenseHistory() {
+  if(!options.history) return areaRect(30,66,740,398)+icon('clock',385,167,30)
+    +textAt(400,231,'暂无上香记录',28,{align:'middle',weight:750})
+    +textAt(400,279,'完成或提前结束后，可在这里查看。',18,{align:'middle',fill:muted})
+    +cardButton([312,345,175,48],'开始上香',{dark:true});
+  return areaRect(30,66,740,398)+textAt(50,108,'本次上香',24,{weight:750})
+    +areaRect(50,141,700,95,paper,9)+textAt(72,171,options.history.wish+' · '+options.history.duration+' 分钟',22,{weight:700})
+    +textAt(72,207,options.history.early?'已提前结束':'已完成',17,{fill:muted});
+}
+
+function weatherDesign() {
+  return areaRect(30,132,148,41,panel,9)+icon('mapPin',43,143,17)+textAt(67,153,cities[options.city],17)+icon('chevron',148,144,16)
+    +textAt(770,152,'12月11日 · 星期五',16,{align:'end'})
+    +areaRect(30,184,740,170,'#000')+textAt(52,240,options.offline?'—':'5.6°C',56,{fill:paper,weight:750,nums:true})
+    +textLines(54,292,['室外实况　'+(options.offline?'网络未连接':'多云 · 10:00 更新'),'最低 2° · 最高 9°'],17,{fill:paper,gap:29})
+    +icon('therm',488,213,21,paper)+textAt(519,224,'偏凉，出门加件外套',18,{fill:paper})
+    +icon('humidity',488,275,21,paper)+textAt(519,286,options.offline?'预报待更新':'暂无降水提醒',18,{fill:paper})
+    +listRow([30,370,362,94],'今日实况','',{border:true,iconName:'clock'})
+    +listRow([408,370,362,94],'多日预报','',{border:true,iconName:'calendar'});
+}
+function weatherCity() {
+  return areaRect(30,106,302,358)+textAt(181,144,'扫码选择城市',24,{align:'middle',weight:750})
+    +icon('qr',128,207,106)+textLines(181,366,['连接伴班热点后扫码','按省份和城市选择'],17,{align:'middle',gap:27,fill:muted})
+    +textAt(351,119,'可直接选择的城市',19,{weight:700})
+    +cities.map((n,i)=>listRow([350,146+72*i,420,62],n,i===options.city?'当前城市':'', {border:true,iconName:'mapPin',chevron:false})).join('');
+}
+function forecastDesign() {
+  if(options.offline) return centered('天气未联网',['联网后会显示七日预报。','返回天气页可切换城市。']);
+  const days=['12/11','12/12','12/13','12/14','12/15','12/16','12/17'];
+  const high=[9,11,10,9,11,12,9],low=[2,3,4,1,4,3,0];
+  return textAt(30,102,'未来 7 天',30,{weight:750})+textAt(770,102,cities[options.city]+' · 10:00 更新',16,{align:'end',fill:muted})
+    +areaRect(30,134,740,330)+areaRect(44,149,712,299,paper,9)
+    +textLines(59,189,['日期','天气','最高','最低'],17,{gap:71,weight:700})
+    +days.map((d,i)=>{
+      const x=170+88*i;
+      return textAt(x,189,d,16,{align:'middle'})+icon(i%3===2?'sun':'cloud',x-12,246,24)+textAt(x,331,high[i]+'°',27,{align:'middle',weight:750,nums:true})+textAt(x,402,low[i]+'°',27,{align:'middle',nums:true});
+    }).join('');
+}
+function weatherDetails() {
+  const values=options.offline?['—','—','—']:['36%','西北风 2 级','良'];
+  return textAt(30,100,'今日实况',31,{weight:750})+textAt(770,100,cities[options.city],17,{align:'end'})
+    +['室外湿度','风向风力','空气质量'].map((n,i)=>areaRect(30+252*i,132,236,158)
+       +textAt(148+252*i,179,n,19,{align:'middle'})+textAt(148+252*i,231,values[i],27,{align:'middle',weight:750,nums:true})).join('')
+    +areaRect(30,306,362,158)+areaRect(408,306,362,158)
+    +textAt(211,354,'日出',18,{align:'middle'})+textAt(211,402,options.offline?'—':'06:56',34,{align:'middle',nums:true})
+    +textAt(589,354,'日落',18,{align:'middle'})+textAt(589,402,options.offline?'—':'16:50',34,{align:'middle',nums:true});
+}
+function settingsDesign() {
+  const status=[options.profile?'小满':'待设置','未接入','',options.network?'已连接':'未连接','',options.power?'开启':'关闭','','V9.22'];
+  const icons=['person','mail','refresh','wifi','speaker','clock','file','settings'];
+  return areaRect(30,132,362,208)+textAt(50,161,'账号',23,{weight:750})
+    +areaRect(30,355,362,109)+textAt(50,378,'互动',21,{weight:750})
+    +areaRect(408,132,362,332)+textAt(428,161,'设备',23,{weight:750})
+    +settingsRows.map((r,i)=>listRow(r,r[4],status[i],{border:true,iconName:icons[i]})).join('');
+}
+function displaySound() {
+  return areaRect(30,66,354,398)+areaRect(400,66,370,398)
+    +textAt(50,103,'声音',25,{weight:750})+textAt(50,134,'调节设备音量和提示音。',16,{fill:muted})
+    +areaRect(50,175,314,184,paper)+textAt(66,219,'音量',22,{weight:700})
+    +cardButton([66,254,52,45],'−',{size:27})+cardButton([296,254,52,45],'+',{size:27})
+    +textAt(207,277,options.volume+'%',38,{align:'middle',weight:750,nums:true})
+    +areaRect(66,320,282,9,'#d5d5d5',5)+areaRect(66,320,282*options.volume/100,9,'#111',5)
+    +listRow([50,388,314,56],'提示音',options.sounds?'开启':'关闭')
+    +textAt(420,103,'显示与台卡',25,{weight:750})
+    +listRow([420,130,330,48],'字体大小',options.large?'大字':'标准')
+    +listRow([420,190,330,48],'刷新屏幕','立即刷新')
+    +listRow([420,250,330,48],'台卡模式',options.desk?'开启':'关闭')
+    +areaRect(420,310,330,134,paper)+textAt(436,341,'闲置后进入台卡',18)
+    +[5,15,30].map((n,i)=>cardButton([436+103*i,364,92,65],n+' 分钟',{dark:options.deskDelay===i,size:17})).join('');
+}
+function settingsVersion() {
+  return areaRect(30,66,433,398)+areaRect(482,66,288,398)
+    +textAt(50,105,'固件版本',24,{weight:750})+areaRect(50,148,393,169,'#000')
+    +textAt(68,181,'当前版本',18,{fill:paper})
+    +textAt(68,237,'V9.22',48,{fill:paper,weight:750,nums:true})
+    +textAt(68,283,'通过 USB 更新',17,{fill:paper})
+    +cardButton([49,348,398,53],'查看版本状态')
+    +textAt(505,105,'关于本机',24,{weight:750})
+    +listRow([505,140,243,42],'设备型号','Banban 3.97',{chevron:false})
+    +listRow([505,194,243,42],'网络状态',options.network?'已连接':'未连接',{chevron:false})
+    +listRow([505,248,243,42],'设备电量','48%',{chevron:false})
+    +listRow([505,370,243,39],'恢复出厂设置')+listRow([505,416,243,39],'关机');
+}
+function portalDesign(title,description,action) {
+  return areaRect(30,66,438,398)+areaRect(486,66,284,398,paper,12,'#ddd')
+    +textAt(53,109,title,27,{weight:750})
+    +textAt(53,153,description,17,{fill:muted})
+    +listRow([51,189,395,55],'连接热点','BANBAN-XXXX',{chevron:false})
+    +listRow([51,256,395,55],'打开手机浏览器','192.168.4.1',{chevron:false})
+    +textLines(53,355,['先连接屏幕显示的热点。','然后用系统相机扫码，或输入本地地址。'],17,{gap:32})
+    +textAt(628,116,action,23,{align:'middle',weight:700})+icon('qr',571,212,114)
+    +textAt(628,377,'网页示例',17,{align:'middle',fill:muted});
+}
+function centered(title,copy,buttons=[]) {
+  return areaRect(30,66,740,398)+icon('alert',385,143,30)
+    +textAt(400,216,title,30,{align:'middle',weight:750})
+    +textLines(400,266,copy,17,{gap:27,align:'middle',fill:muted})
+    +buttons.map(([rect,label,dark])=>cardButton(rect,label,{dark})).join('');
+}
+function powerDesign() {
+  return areaRect(30,66,740,398)
+    +listRow([50,104,700,62],'低功耗模式',options.power?'已开启':'已关闭',{chevron:false})
+    +textLines(52,205,['闲置后进入省电台卡','使用电池供电时，按设定的等待时间进入。','省电时暂停 Wi-Fi 和天气更新。','拨动或短按拨轮后恢复。'],19,{gap:43})
+    +cardButton([50,393,700,53],options.power?'关闭低功耗模式':'开启低功耗模式');
+}
+function motionDesign() {
+  return areaRect(30,66,740,398)
+    +textAt(50,105,'检测设备倾斜与转动',23,{weight:740})
+    +areaRect(50,137,332,166,paper)+areaRect(400,137,350,166,paper)
+    +textLines(67,162,['加速度','X　0.02 g','Y　0.01 g','Z　0.99 g'],18,{gap:36})
+    +textLines(417,162,['角速度','X　0.1 °/s','Y　0.2 °/s','Z　0.0 °/s'],18,{gap:36})
+    +textAt(50,350,'开启后，轻抬或转动设备，墨团会回应。',18,{fill:muted})
+    +cardButton([50,404,700,43],options.motion?'关闭首页动作互动':'开启首页动作互动');
+}
+const hearts = value=>'♥'.repeat(Math.min(10,Math.floor(value/4)))+'♡'.repeat(10-Math.min(10,Math.floor(value/4)));
+function petRoom() {
+  return areaRect(30,66,414,398)+textAt(50,97,'墨团的小窝',25,{weight:750})
+    +textAt(50,127,'今天也在这里陪你。',16,{fill:muted})
+    +areaRect(46,155,382,151,paper)+designImage('window',53,166,124,124)+designImage('motuan',171,161,157,138)
+    +areaRect(46,320,382,90,paper,9)+textAt(60,346,'亲密度',18)+textAt(411,346,options.affinity+' / 40',17,{align:'end'})
+    +textAt(60,380,hearts(options.affinity),20)
+    +listRow([46,419,382,37],'今日动态','成长手账',{size:15})
+    +[[66,'陪伴照料','打卡、喂食、陪玩'],[169,'游乐场','找零食、追纸团、捉迷藏'],[272,'每日任务','完成任务，领取亲密度'],[375,'收藏图鉴','玩具、姿态与小窝布置']].map(([y,label,note])=>
+      areaRect(460,y,310,89)+textAt(479,y+28,label,21,{weight:700})+textAt(479,y+58,note,16,{fill:muted})+icon('chevron',734,y+34)).join('');
+}
+function petCare() {
+  const arcade=page===57;
+  const labels=arcade?['找零食','追纸团','纸箱捉迷藏']:['每日打卡','喂一份零食','陪墨团玩'];
+  const tails=arcade?['已解锁',options.affinity>=20?'已解锁':'20 点亲密度解锁',options.affinity>=28?'已解锁':'28 点亲密度解锁']
+    :[options.tasks[0]?'已完成':'待完成',options.tasks[1]?'已完成':'待完成',options.tasks[2]?'已完成':'待完成'];
+  return areaRect(30,66,414,398)+areaRect(460,66,310,398)
+    +textAt(50,105,arcade?'游乐场':'和墨团待一会儿',25,{weight:750})
+    +areaRect(50,147,374,238,paper)+designImage(arcade?'smile':'motuan',121,157,220,215)
+    +textAt(50,420,arcade?'每天首局计入陪玩任务。':'完成互动可到每日任务领取奖励。',17,{fill:muted})
+    +textAt(480,108,arcade?'小游戏':'照料墨团',22,{weight:740})
+    +labels.map((l,i)=>listRow([480,146+i*88,270,66],l,tails[i],{size:17})).join('');
+}
+function petTasks() {
+  return areaRect(30,66,332,398)+areaRect(378,66,392,398)
+    +textAt(51,110,'亲密度',25,{weight:740})+textAt(51,161,options.affinity+' / 40',38,{nums:true,weight:750})
+    +textAt(51,207,hearts(options.affinity),21)+designImage('smile',103,235,174,182)
+    +textAt(398,100,'今日任务',24,{weight:740})
+    +textAt(752,100,'已领取 '+options.claimed.length+'/4',14,{align:'end',fill:muted})
+    +['今日打卡','日常照料','陪伴互动','每日小任务'].map((label,i)=>{
+      const complete=i===3?options.tasks.slice(0,3).every(Boolean):options.tasks[i];
+      return listRow([378,122+70*i,374,60],label,options.claimed.includes(i)?'已领取':complete?'领取奖励':'待完成');
+    }).join('');
+}
+function petCollection() {
+  const sections=[54,60,61];
+  const names=['家具与窗景','玩具与姿态','纪念收藏'];
+  const current=sections.indexOf(page);
+  const lists=[['窗边坐垫','布偶鱼','床头灯','小毯子','纸箱床','窗边挂饰'],
+    ['布偶鱼','追纸团','抬爪打招呼','伸懒腰','眯眼笑','20 种墨团姿态'],
+    ['初遇纪念章','满心纪念章','陪伴纪念章','节气窗景']];
+  return areaRect(30,66,200,398)+areaRect(246,66,524,398)
+    +names.map((n,i)=>cardButton([46,103+i*64,168,51],n,{dark:i===current,size:17})).join('')
+    +textAt(266,103,names[current],25,{weight:750})
+    +lists[current].map((n,i)=>listRow([266+(i%2)*243,149+75*Math.floor(i/2),227,63],n,'',{chevron:false,size:16})).join('')
+    +textAt(266,432,['按下进入布置，转动拨轮选择家具','按下浏览姿态，转动拨轮翻页','纪念物随日常互动解锁'][current],17,{fill:muted});
+}
+function petPlayView() {
+  const title=captions[page]||'游乐场';
+  const result=page===53;
+  return areaRect(30,66,740,398)+textAt(50,107,title,26,{weight:750})
+    +[0,1,2].map((n)=>areaRect(49+246*n,162,210,180,result&&n===options.gameChoice?'#000':paper)
+      +textAt(154+246*n,192,`${n+1} 号位置`,18,{align:'middle',fill:result&&n===options.gameChoice?paper:ink})
+      +designImage(result&&n===options.gameChoice?'fish':page===1065?'ball':'box',94+246*n,213,120,94)).join('')
+    +(result?cardButton([406,393,152,49],'再玩一局')+cardButton([573,393,178,49],'每日任务')
+      :textAt(50,402,'转动拨轮选择位置，再短按确认。',18,{fill:muted}));
+}
+function petSimple() {
+  const messages={148:['每日打卡',options.tasks[0]?'今日已打卡':'按下拨轮打卡','smile'],
+    149:['陪墨团玩','按下进入小游戏','motuan'],150:['喂一份零食',options.tasks[1]?'零食已经吃完啦':'按下喂食','fish']};
+  const [title,detail,art]=messages[page];
+  return areaRect(30,66,480,398)+areaRect(526,66,244,398)+areaRect(50,86,440,358,paper)
+    +designImage(page===150&&options.tasks[1]?'smile':art,135,138,270,270)
+    +textAt(547,113,'亲密度 '+options.affinity,20,{weight:700})+textAt(547,151,hearts(options.affinity),17)
+    +areaRect(546,216,204,137,paper)+textAt(648,258,title,21,{align:'middle',weight:750})
+    +textAt(648,306,detail,16,{align:'middle',fill:muted});
+}
+function petProps() {
+  const names=['床头灯','纸箱床','小毯子','窗边挂饰','布偶鱼'];
+  const name=names[options.bearing];
+  return areaRect(30,66,450,398)+areaRect(496,66,274,398)+areaRect(50,86,413,358,paper)
+    +designImage('window',66,124,148,165)+designImage('motuan',197,156,200,233)
+    +textAt(516,110,'小窝布置',22,{weight:750})+textAt(516,160,name,20)
+    +textLines(516,245,[options.furnished[options.bearing]?'已布置':'未布置','旋转选择 · 短按切换','长按返回'],18,{gap:36,fill:muted});
+}
+function petReturn() {
+  return areaRect(30,66,414,398)+areaRect(460,66,310,398)
+    +textAt(50,107,'墨团想你了',25,{weight:750})
+    +areaRect(50,138,374,247,paper)+designImage('smile',121,151,220,218)
+    +textAt(50,421,'回来啦，找我坐一会儿。',18,{fill:muted})
+    +textAt(480,109,'亲密度变动',22,{weight:750})+textAt(749,109,'−1 点',18,{align:'end'})
+    +textLines(480,181,['连续 3 个完整自然日','没有打卡或互动。','已解锁的内容仍可使用。'],18,{gap:48})
+    +cardButton([491,409,269,48],'去陪伴墨团',{dark:true});
+}
+function setupPage() {
+  switch(page) {
+    case 39:return portalDesign('Wi-Fi 配网','手机连接设备热点后换网。','扫码更换网络');
+    case 157:return portalDesign('连接 Wi-Fi','请先用手机连接设备热点。','手机扫码配网');
+    case 158:return portalDesign('编辑个人资料','按北京时间填写出生资料。','扫码编辑资料');
+    case 40:return centered('钉钉尚未接入',['需要企业授权后才能同步工作消息。']);
+    case 41:return centered('恢复出厂设置？',['将清除设备保存的 Wi-Fi、个人资料与本地记录。'],[[[198,339,195,48],'取消',false],[[406,339,195,48],'确认恢复',true]]);
+    case 43:return areaRect(30,66,740,398)+listRow([50,141,700,68],'拨轮切换提示音',options.sounds?'开启':'关闭',{chevron:false})+listRow([50,227,700,68],'音效试听');
+    case 44:return areaRect(30,66,740,398)+textAt(50,111,'字号预览',26,{weight:750})+areaRect(52,165,696,113,paper)
+      +textAt(400,220,'我在这里陪你',options.large?32:24,{align:'middle'})
+      +cardButton([52,317,330,62],'标准',{dark:!options.large})+cardButton([418,317,330,62],'大字',{dark:options.large});
+    case 45:return powerDesign();
+    case 46:return options.tf?tfFolder(false):centered('未检测到 TF 卡',['请插入 FAT32 格式的卡。','按下拨轮重试。']);
+    case 47:return motionDesign();
+    case 159:return centered('要关机吗？',['短按确认后，墨团会在屏幕上蜷起来。'],[[[54,349,162,55],'取消',false],[[230,349,162,55],'确认关机',true]]);
+    default:return '';
+  }
+}
+function tfFolder(textView) {
+  return areaRect(30,66,740,398)
+    +(textView?textLines(50,117,['欢迎使用伴班','这里是一份示例文本。','USB-C 用于供电与固件更新。','长按返回文件夹。'],19,{gap:42})
+      :listRow([34,143,732,54],page===1067?'README.txt':'资料','',{iconName:'file'}));
+}
+function renderDesign(title) {
+  const main=tabs.includes(page);
+  let content='';
+  const views={
+    0:homeDesign,1:()=>centered('工作消息尚未接入',['设备需要企业授权后才可同步工作消息。']),
+    2:calendarHome,3:fortuneDesign,5:()=>calendarDay(),7:()=>calendarDay(true),8:fortuneTrend,
+    9:incenseHome,10:incenseSetup,11:incenseSetup,12:incenseHistory,13:incenseHistory,
+    14:incenseProgress,15:incenseProgress,16:incenseProgress,17:incenseProgress,
+    19:weatherDesign,20:weatherCity,21:forecastDesign,22:weatherDetails,23:settingsDesign,
+    31:displaySound,32:settingsVersion,39:setupPage,40:setupPage,41:setupPage,43:setupPage,44:setupPage,
+    45:setupPage,46:setupPage,47:setupPage,48:petRoom,
+    49:()=>areaRect(30,66,740,398)+textAt(50,109,'最近活动',27,{weight:750})
+      +['每日打卡','日常照料','陪伴互动'].map((n,i)=>listRow([50,148+87*i,700,70],n,options.tasks[i]?'今天':'暂无记录',{chevron:false})).join(''),
+    51:petProps,52:petPlayView,53:petPlayView,54:petCollection,57:petCare,58:petCare,59:petTasks,60:petCollection,61:petCollection,
+    148:petSimple,149:petSimple,150:petSimple,157:setupPage,158:setupPage,159:setupPage,
+    1060:directionDesign,1061:directionDesign,1062:()=>areaRect(30,66,740,398,'#000')
+      +textAt(400,221,'09:12',144,{fill:paper,align:'middle',weight:750,nums:true})
+      +textAt(400,357,'12月11日 · 星期五    26.4°C · 39% RH',22,{fill:paper,align:'middle'}),
+    1063:()=>weatherDesign()+areaRect(133,150,534,197,paper,14,'#111',2)
+      +icon('humidity',156,175,27)+textAt(198,188,'即将下雨',24,{weight:750})
+      +textAt(156,240,'出门时记得带伞。',21)+textAt(156,307,'短按拨轮关闭提醒',16,{fill:muted}),
+    1064:petReturn,1065:petPlayView,1066:petPlayView,1067:()=>tfFolder(false),1068:()=>tfFolder(true)
+  };
+  if(page>=72 && page<96) content=seasonDesign(page-72);
+  else if(page>=96 && page<116) content=areaRect(30,66,740,398)+areaRect(50,86,700,302,paper,11)
+    +designImage('pose'+(page-96),254,106,292,261)
+    +textAt(400,416,`墨团姿态 ${page-95} / 20`,21,{align:'middle'});
+  else if(page>=119 && page<138) {
+    content=centered('音效试听',[`音效 ${page-118} / 19`,'旋转即可切换下一项。']);
+  } else if(views[page]) content=views[page]();
+  else content=centered(title,['按住拨轮返回上一层。']);
+  screen.innerHTML=`<svg class="device-art" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="${safe(title)}" font-family="${safe(cssFont)}">${sharedHeader(main||[14,15,16,17].includes(page)?'':title)}${main?standardTabs():''}${content}</svg>`;
+}
+
 
 function itemLabel(target) {
   return labels[target] || captions[target] || '打开详情';
@@ -129,13 +659,14 @@ function screenButton([x,y,w,h,target], index, tab=false) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'hit' + (tab ? ' tab' : '');
-  button.setAttribute('aria-label', itemLabel(target));
+  const label = page===17 && target===1026 ? '提前结束' : itemLabel(target);
+  button.setAttribute('aria-label', label);
   place(button,x,y,w,h);
   if (tab && page === target) {
     button.setAttribute('aria-current','page');
     if (onTabs) button.dataset.tabFocus = 'true';
   }
-  if ([14,15,16,17].includes(page)) button.classList.add('dark');
+  if ([16,17].includes(page) || (page===10&&target===1020&&options.duration===null)) button.classList.add('dark');
   if (!tab && focus === index && !onTabs) button.dataset.focused = 'true';
   if ((target >= 1021 && target <= 1024 && target-1021===options.wish) ||
       (target >= 1017 && target <= 1019 && target-1017===options.duration)) button.setAttribute('aria-pressed','true');
@@ -154,15 +685,6 @@ function place(el,x,y,w,h) {
   Object.assign(el.style,{left:x/8+'%',top:y/4.8+'%',width:w/8+'%',height:h/4.8+'%'});
 }
 
-function readout(x,y,w,h,copy,variant='') {
-  const el = document.createElement('span');
-  el.className = 'readout ' + variant;
-  el.textContent = copy;
-  place(el,x,y,w,h);
-  screen.append(el);
-  return el;
-}
-
 function setFeedback(copy) {
   $('feedback').textContent = copy;
 }
@@ -176,50 +698,21 @@ function extraAction(label,action) {
 }
 
 function render(message='') {
-  const name = frameName();
-  const path = frames.offline?.[name] || asset(name);
-  let image = assetCache.get(name);
-  if (!image) {
-    image = new Image(800,480);
-    image.src = path;
-    assetCache.set(name,image);
-  }
-  const title = page >=72 && page<96 ? seasonNames[page-72] : page>=96 && page<116 ? '墨团姿态 ' + (page-95) : captions[page] || itemLabel(page);
-  image.alt = title + ' · V9.22 固件画面';
+  const title = page >=72 && page<96 ? seasonNames[page-72]
+    : page>=96 && page<116 ? '墨团姿态 ' + (page-95) : captions[page] || itemLabel(page);
   screen.dataset.page = page;
-  screen.replaceChildren(image);
+  renderDesign(title);
   if (tabs.includes(page)) tabs.forEach((id,i)=>screen.append(screenButton([tabLeft[i],66,i===2?136:135,50,id],i,true)));
   controls().forEach((rect,i)=>screen.append(screenButton(rect,i)));
   $('extra').replaceChildren();
 
-  if (page === 11) readout(240,178,194,38,['平安健康','工作顺利','学业进步','心想事成'][options.wish]);
-  if (page === 10 && options.duration !== null) readout(489,399,246,42,'点香祈愿','dark');
-  if (page === 16 || page === 17 || page === 15 || page === 14) {
-    readout(671,47,88,27,(options.duration===null ? 30 : [15,30,60][options.duration])+' 分钟','dark');
-    readout(449,199,258,51,clockText(),'dark large').id = 'clock';
-    if (page===17) {
-      readout(225,404,156,29,'背景音乐 '+(options.music?'开启':'关闭'),'dark');
-      extraAction('模拟计时完成',()=>finishIncense(false));
-    }
-  }
-  if (page === 12 && options.history) {
-    readout(98,150,604,70,options.history.wish+' · '+options.history.duration+' 分钟');
-    readout(98,233,604,60,options.history.early?'已提前结束':'已完成');
-    extraAction('再次上香',()=>replace(11));
-  }
-  if (page === 31) {
-    readout(123,250,172,49,options.volume+'%');
-    readout(652,249,91,49,options.desk?'开启':'关闭');
-    if (options.deskDelay!==null) readout(439+103*options.deskDelay,417,86,12,'已选');
-  }
-  if (page === 43) readout(632,153,93,42,options.sounds?'开启':'关闭');
-  if (page === 20) readout(567,94,184,31,'当前 · '+['常州','上海','杭州','南京'][options.city]);
-  if (options.city!==0 && [19,21,22].includes(page)) readout(page===21?600:38,page===19?134:84,118,34,['常州','上海','杭州','南京'][options.city]);
-  if (page === 1060 || page === 1061) {
-    readout(161,271,164,45,['正北','东北','正东','东南','正南','西南','正西','西北'][options.bearing]);
-    if (page===1061) readout(433,405,301,40,'确认朝向','dark');
-  }
-  if (page === 41) readout(419,346,167,34,'确认恢复');
+  if (page === 11 && options.wishPortal) extraAction('模拟保存自定义祈愿',()=>{
+    options.wish=3;
+    options.wishPortal=false;
+    render('已同步示例祈愿');
+  });
+  if (page === 17) extraAction('模拟计时完成',()=>finishIncense(false));
+  if (page === 12 && options.history) extraAction('再次上香',()=>replace(11));
   if (page === 157 || page === 158 || page === 39 || page === 20) {
     extraAction(page===20?'模拟手机选城':page===158?'模拟保存 / 更换使用人':page===39?'模拟完成配网':'模拟完成首次设置',()=>{
       if (page===20) { options.city=(options.city+1)%4; back('已同步示例城市'); }
@@ -240,7 +733,6 @@ function render(message='') {
   if (page>=119 && page<138) {
     extraAction('查看下一种音效',()=>move(1));
   }
-  if (page===48 || page===59) readout(page===48?303:112,page===48?347:270,100,28,'亲密度 '+options.affinity);
   if (page===51) extraAction('切换当前布置',()=>confirm());
   setFeedback(message || (onTabs ? '焦点在顶部标签。短按进入内容区。' : ''));
 }
@@ -405,7 +897,10 @@ function activate(target) {
       else finishIncense(true);
       break;
     case 1027: case 1030: open(11);break;
-    case 1028: case 1039: replace(10);break;
+    case 1028: replace(10);break;
+    case 1039: options.wishPortal=!options.wishPortal;
+      render(options.wishPortal?'实机会开启热点和祈愿编辑。网页可用下方按钮模拟保存。':'已关闭扫码');
+      break;
     case 1029: open(options.history?12:13);break;
     case 1031: case 1032: options.volume=Math.max(0,Math.min(100,options.volume+(target===1031?-5:5)));render();break;
     case 1033: render('已模拟清屏');break;
