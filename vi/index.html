@@ -16,16 +16,17 @@
 <meta property="og:image:alt" content="伴班桌面墨水屏的外观与标志">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="stylesheet" href="/banban-desk-demo/media/site-brand.css?v=922">
+<link rel="stylesheet" href="/banban-desk-demo/media/site-brand.css?v=desk">
 </head>
 <body>
 <header class="site-top">
   <div class="wrap top-inner">
     <a class="brand-link" href="/banban-desk-demo/" aria-label="伴班项目概览"><img src="/banban-desk-demo/media/10dc859cd30973c8.png" alt="Banban" width="152" height="35"></a>
-    <nav class="site-nav" aria-label="项目介绍导航">
-      <a href="/banban-desk-demo/" data-view="overview">首页</a>
+    <nav class="site-nav" aria-label="网站导航">
+      <a href="/banban-desk-demo/#overview" data-view="overview">首页</a>
       <a href="/banban-desk-demo/vi/" data-view="identity" aria-current="page">视觉识别</a>
       <a href="/banban-desk-demo/#demo/home" data-view="demo">交互演示</a>
+      <a href="/banban-desk-demo/#manual" data-view="manual">操作手册</a>
       <a href="/banban-desk-demo/#status" data-view="status">项目进度</a>
     </nav>
     <span class="internal">桌面墨水屏</span>
@@ -35,16 +36,21 @@
   <section id="identity" aria-labelledby="identity-title">
     <header class="view-heading editorial-head vi-header">
       <h1 class="heading" id="identity-title" tabindex="-1">伴班视觉识别</h1>
-      <p class="heading-copy">从标志到墨水屏，伴班用清楚的灰阶层次和简洁轮廓把信息留在视线范围内。这里可以看设备设计规范、图标库、四季插画和墨团的十二种姿态。</p>
+      <p class="heading-copy">圆润字形、清楚的灰阶层次，以及为墨水屏画的节气与墨团。</p>
     </header>
-    <div class="vi-lead">
-      <div class="mark-samples">
-        <figure><img src="/banban-desk-demo/media/10dc859cd30973c8.png" alt="黑色猫形图标与 Banban 字标"><figcaption>浅底黑标</figcaption></figure>
-        <figure class="reverse"><img src="/banban-desk-demo/media/10dc859cd30973c8.png" alt="白色猫形图标与 Banban 字标"><figcaption>深底反白</figcaption></figure>
-      </div>
-      <article><h2>标志与字标</h2><p>保留现有的猫形标记和圆润 Banban 字标。软边和眼睛里的留白给品牌亲近感，整块黑形保证缩小到设备状态栏仍能识别。网页页首用完整组合，底座保留 CAD 里的角色浮雕。</p><p>浅灰或白底使用黑色标志，深底使用反白。标志四周留空，便于和正文、插画及操作区区分。</p></article>
+    <nav class="vi-jumps" aria-label="视觉识别目录">
+      <a class="btn" href="#mark">品牌字标</a>
+      <a class="btn" href="#palette">色彩</a>
+      <a class="btn" href="#ui-spec">界面规范</a>
+      <a class="btn" href="#icons">图标</a>
+      <a class="btn" href="#solar-terms-guide">节气插画</a>
+      <a class="btn" href="#motuan">墨团</a>
+    </nav>
+    <div class="vi-lead" id="mark">
+      <div class="mark-samples"><label class="mark-toggle"><input type="checkbox"> 深底反白</label><figure><img src="/banban-desk-demo/media/10dc859cd30973c8.png" alt="黑色猫形图标与 Banban 字标"><figcaption>伴班标志</figcaption></figure></div>
+      <article><h2 tabindex="-1">标志与字标</h2><p>圆眼睛、猫耳与圆润字形组成伴班标志。浅底用黑标，深底反白，四周留空以保证小尺寸下容易辨认。</p></article>
     </div>
-    <section class="vi-block" aria-labelledby="palette-title">
+    <section class="vi-block" id="palette" aria-labelledby="palette-title">
       <h2 id="palette-title">色彩与层次</h2>
       <p>黑白对比负责定位，灰阶负责分组。屏幕上的日期、消息、墨团和节气插画先按这套原则组织，再适配墨水屏显示。</p>
       <h3 class="scale-title">官网灰阶</h3>
@@ -71,7 +77,7 @@
     </section>
     <section class="vi-block" id="ui-spec" aria-labelledby="type-title">
       <h2 id="type-title">设备界面规范</h2>
-      <p>官网用宋体呈现产品故事。设备画板用阿里妈妈方圆体，让近处的日期、远处扫到的状态和进入详情后的阅读各有清楚的字号。</p>
+      <p>官网与设备统一使用阿里妈妈方圆体。日期用大字显示，状态与详情按阅读距离区分字号。</p>
       <div class="spec-layout">
         <div class="device-type">
           <h3>字体与字号</h3>
@@ -116,11 +122,7 @@
       <p>墨团用黑白块面和大轮廓表现动作。静坐、好奇、打招呼、犯困各有自己的形象，这组静态素材按墨水屏四级灰度设计。</p>
       <div class="pose-guide"><figure><img src="/banban-desk-demo/media/9eaedaccf66311a7.webp" alt="墨团，安静坐着" width="320" height="320" loading="lazy"><figcaption>安静坐着</figcaption></figure><figure><img src="/banban-desk-demo/media/ee71d27c50b32c22.webp" alt="墨团，看看时间" width="320" height="320" loading="lazy"><figcaption>看看时间</figcaption></figure><figure><img src="/banban-desk-demo/media/88f7346b7eed46fb.webp" alt="墨团，打个盹" width="320" height="320" loading="lazy"><figcaption>打个盹</figcaption></figure><figure><img src="/banban-desk-demo/media/141339fdacd246f5.webp" alt="墨团，蜷着睡" width="320" height="320" loading="lazy"><figcaption>蜷着睡</figcaption></figure><figure><img src="/banban-desk-demo/media/0a3b51112bfd579b.webp" alt="墨团，伸个懒腰" width="320" height="320" loading="lazy"><figcaption>伸个懒腰</figcaption></figure><figure><img src="/banban-desk-demo/media/4f4b0311a0cf4b32.webp" alt="墨团，好奇歪头" width="320" height="320" loading="lazy"><figcaption>好奇歪头</figcaption></figure><figure><img src="/banban-desk-demo/media/b77cc71cab435a8b.webp" alt="墨团，抬爪打招呼" width="320" height="320" loading="lazy"><figcaption>抬爪打招呼</figcaption></figure><figure><img src="/banban-desk-demo/media/17ae219aba27c9e6.webp" alt="墨团，被摸摸头" width="320" height="320" loading="lazy"><figcaption>被摸摸头</figcaption></figure><figure><img src="/banban-desk-demo/media/ffe8a5e9f8620441.webp" alt="墨团，回头看看" width="320" height="320" loading="lazy"><figcaption>回头看看</figcaption></figure><figure><img src="/banban-desk-demo/media/84204b0b0b4b0aaf.webp" alt="墨团，打个哈欠" width="320" height="320" loading="lazy"><figcaption>打个哈欠</figcaption></figure><figure><img src="/banban-desk-demo/media/d02f8c5e0142adee.webp" alt="墨团，等你回来" width="320" height="320" loading="lazy"><figcaption>等你回来</figcaption></figure><figure><img src="/banban-desk-demo/media/d2f81af169ae406b.webp" alt="墨团，开心回应" width="320" height="320" loading="lazy"><figcaption>开心回应</figcaption></figure></div>
     </section>
-    <section class="vi-block vi-application" aria-labelledby="application-title">
-      <img src="/banban-desk-demo/media/e65d42284e8125f9.png" alt="伴班设计稿的设备首页，黑底标出当前页，浅灰区分信息" width="800" height="480" loading="lazy">
-      <div><h2 id="application-title">这些元素怎么用在设备上</h2><p>状态栏用完整字标，当前页签用黑底。日期把数字放大，墨团有固定位置，节气插画保留足够的留白。到交互演示可以亲手观察选中态和拨轮焦点。</p>
-      <a class="btn primary" href="/banban-desk-demo/#demo/home">打开交互演示</a></div>
-    </section>
+
   </section>
 
 
